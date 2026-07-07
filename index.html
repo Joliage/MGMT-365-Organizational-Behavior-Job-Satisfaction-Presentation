@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 — Job Satisfaction · Live Demo Deck</title>
+<style>
+/* ============================================================
+   THEME — Carolina Blue #4B9CD3
+   ============================================================ */
+:root{
+  --carolina:#4B9CD3;
+  --carolina-dk:#2E7CB8;
+  --carolina-dkr:#226599;
+  --navy:#13294B;
+  --navy-2:#1E3A5F;
+  --sky-1:#EAF4FB;
+  --sky-2:#D6E9F7;
+  --sky-3:#BEDCF1;
+  --ink:#16283D;
+  --ink-soft:#4C607A;
+  --ink-faint:#7C8EA3;
+  --paper:#FFFFFF;
+  --pos:#3F9D6D;      /* satisfaction / positive */
+  --pos-soft:#E4F3EA;
+  --neg:#DD6553;      /* dissatisfaction / negative */
+  --neg-soft:#FBEBE7;
+  --amber:#E3A13F;    /* moderate */
+  --amber-soft:#FBF0DC;
+  --line:#D6E3EE;
+  --line-2:#C3D5E4;
+  --shadow:0 18px 44px rgba(19,41,75,.14);
+  --shadow-sm:0 6px 18px rgba(19,41,75,.10);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 15% -10%, #1c3a5e 0%, transparent 60%),
+    radial-gradient(1200px 800px at 110% 120%, #0e2038 0%, transparent 55%),
+    linear-gradient(160deg,#13294B 0%,#0d1d36 100%);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ============================================================
+   STAGE / ARTBOARD SCALING (fixed 1320x742)
+   ============================================================ */
+.app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.scaler{transform-origin:center center}
+.stage{
+  width:1320px;height:742px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);
+  border-radius:18px;box-shadow:var(--shadow);
+}
+
+/* ============================================================
+   SLIDES
+   ============================================================ */
+.slide{
+  position:absolute;inset:0;padding:52px 68px 64px;
+  display:none;flex-direction:column;
+  opacity:0;transition:opacity .32s ease;
+}
+.slide.active{display:flex;opacity:1}
+.slide.cover{padding:0}
+
+/* top eyebrow row */
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.goal-tag{
+  font-weight:800;font-size:15px;letter-spacing:.3px;color:#fff;
+  background:linear-gradient(135deg,var(--carolina),var(--carolina-dk));
+  padding:6px 12px;border-radius:8px;box-shadow:var(--shadow-sm);
+  font-variant-numeric:tabular-nums;
+}
+.kicker{
+  text-transform:uppercase;letter-spacing:.22em;font-size:12.5px;font-weight:800;
+  color:var(--carolina-dkr);
+}
+.kicker.dim{color:var(--ink-faint)}
+
+h1.title{
+  font-size:44px;line-height:1.06;font-weight:800;color:var(--navy);
+  letter-spacing:-.5px;margin-bottom:6px;
+}
+h1.title.sm{font-size:36px}
+h1.title .accent{color:var(--carolina-dk)}
+.subtitle{font-size:19px;color:var(--ink-soft);font-weight:500;margin-bottom:18px;max-width:1000px}
+
+.rule{height:4px;width:74px;border-radius:3px;background:linear-gradient(90deg,var(--carolina),var(--sky-3));margin:2px 0 20px}
+
+.body-area{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+
+/* text */
+p.lead{font-size:20px;line-height:1.5;color:var(--ink);max-width:1040px;margin-bottom:14px}
+p.body{font-size:17px;line-height:1.55;color:var(--ink-soft);max-width:1020px;margin-bottom:12px}
+.tiny{font-size:13px;color:var(--ink-faint)}
+strong.k{color:var(--navy);font-weight:800}
+em.term{font-style:normal;color:var(--carolina-dkr);font-weight:700}
+
+/* diamond bullet lists — absolute-positioned markers (grid-safe) */
+.blist{list-style:none}
+.blist li{position:relative;padding-left:30px;margin-bottom:13px;font-size:16.5px;line-height:1.48;color:var(--ink);max-width:980px}
+.blist li::before{content:"";position:absolute;left:5px;top:9px;width:10px;height:10px;background:var(--carolina);border-radius:2px;transform:rotate(45deg)}
+.blist.tight li{margin-bottom:8px;font-size:15.5px}
+.blist li b{color:var(--navy)}
+
+/* layout helpers */
+.cols{display:grid;gap:22px;flex:1;min-height:0}
+.cols.c2{grid-template-columns:1fr 1fr}
+.cols.c2u{grid-template-columns:1.15fr .85fr}
+.cols.c2v{grid-template-columns:.85fr 1.15fr}
+.cols.c3{grid-template-columns:1fr 1fr 1fr}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.card.tint{background:var(--sky-1);border-color:var(--sky-2)}
+.card.navy{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#eaf2fb;border:none}
+.card.navy h3,.card.navy .card-h{color:#fff}
+.card .card-h{font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--carolina-dkr);margin-bottom:10px}
+.card h3{font-size:20px;color:var(--navy);margin-bottom:8px;font-weight:800}
+.card p{font-size:15.5px;color:var(--ink-soft);line-height:1.5}
+
+/* callout */
+.callout{border-left:5px solid var(--carolina);background:var(--sky-1);border-radius:0 12px 12px 0;padding:16px 20px;margin:6px 0}
+.callout.pos{border-color:var(--pos);background:var(--pos-soft)}
+.callout.neg{border-color:var(--neg);background:var(--neg-soft)}
+.callout .clabel{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--carolina-dkr);margin-bottom:4px}
+.callout.pos .clabel{color:#2b7a52}
+.callout.neg .clabel{color:#b8442f}
+.callout p{font-size:16px;color:var(--ink);line-height:1.5}
+
+/* stat blocks */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.stat .num{font-size:40px;font-weight:800;color:var(--carolina-dk);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.stat .lab{font-size:14px;color:var(--ink-soft);margin-top:6px;line-height:1.35}
+
+/* chips / pills */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--sky-1);border:1px solid var(--sky-3);color:var(--navy);font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px}
+.chip.solid{background:var(--carolina);color:#fff;border-color:var(--carolina)}
+.chip.pos{background:var(--pos-soft);border-color:#bfe3ce;color:#2b7a52}
+.chip.neg{background:var(--neg-soft);border-color:#f3c9c1;color:#b8442f}
+
+/* term pill grid */
+.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--ink)}
+.term b{color:var(--carolina-dkr);display:block;font-size:14px;margin-bottom:1px}
+.term .pg{color:var(--ink-faint);font-size:11.5px;font-weight:700}
+
+/* VISAF letter badges */
+.visaf-row{display:flex;gap:12px;flex-wrap:wrap}
+.vbadge{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow-sm);flex:1;min-width:0}
+.vbadge .lt{width:44px;height:44px;flex:0 0 44px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--carolina),var(--carolina-dk))}
+.vbadge .vt{font-weight:800;color:var(--navy);font-size:16px}
+.vbadge .vd{font-size:13px;color:var(--ink-soft);line-height:1.35}
+
+/* ============================================================
+   TOOL / LAB styling
+   ============================================================ */
+.lab{
+  background:linear-gradient(180deg,#ffffff,#f7fbff);
+  border:1.5px solid var(--sky-3);border-radius:16px;
+  box-shadow:var(--shadow-sm);padding:16px 18px;flex:1;min-height:0;
+  display:flex;flex-direction:column;
+}
+.lab-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lab-badge{
+  font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(135deg,var(--pos),#2f8c5d);
+  padding:5px 11px;border-radius:7px;display:inline-flex;align-items:center;gap:6px;
+}
+.lab-badge .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.lab-instr{font-size:14.5px;color:var(--ink-soft);font-weight:600}
+.lab-body{flex:1;min-height:0;display:flex;gap:20px}
+.lab-controls{width:330px;flex:0 0 330px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:4px}
+.lab-controls.wide{width:380px;flex-basis:380px}
+.lab-canvas-wrap{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+canvas{display:block;max-width:100%;max-height:100%}
+
+/* control widgets */
+.ctrl{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.ctrl .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ctrl .clab{font-size:14px;font-weight:700;color:var(--navy)}
+.ctrl .cval{font-size:15px;font-weight:800;color:var(--carolina-dk);font-variant-numeric:tabular-nums}
+.ctrl .csub{font-size:12px;color:var(--ink-faint);margin-top:-3px;margin-bottom:7px}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:6px;
+  background:linear-gradient(90deg,var(--carolina) 0%,var(--carolina) var(--fill,50%),var(--sky-2) var(--fill,50%),var(--sky-2) 100%);
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--carolina-dk);box-shadow:0 2px 6px rgba(19,41,75,.28);cursor:pointer;
+  transition:transform .1s;
+}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--carolina-dk);cursor:pointer}
+input[type=range].neg{background:linear-gradient(90deg,var(--neg) 0%,var(--neg) var(--fill,50%),var(--sky-2) var(--fill,50%),var(--sky-2) 100%)}
+input[type=range].neg::-webkit-slider-thumb{border-color:var(--neg)}
+
+/* buttons */
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:14.5px;cursor:pointer;
+  border:none;border-radius:10px;padding:10px 16px;color:#fff;
+  background:linear-gradient(135deg,var(--carolina),var(--carolina-dk));
+  box-shadow:var(--shadow-sm);transition:transform .08s,filter .15s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--carolina-dkr);border:1.5px solid var(--sky-3);box-shadow:none}
+.btn.pos{background:linear-gradient(135deg,var(--pos),#2f8c5d)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap}
+
+/* segmented / option buttons */
+.seg{display:inline-flex;background:var(--sky-1);border:1px solid var(--sky-3);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent;font-weight:700;font-size:13px;color:var(--ink-soft);padding:7px 12px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--carolina);color:#fff;box-shadow:var(--shadow-sm)}
+
+/* readout panel */
+.readout{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#eaf2fb;border-radius:12px;padding:14px 16px}
+.readout .big{font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.readout .big.pos{color:#7fe3ac}.readout .big.neg{color:#ff9d8c}.readout .big.blue{color:#9eccf0}
+.readout .rl{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#9fb6d0;font-weight:700;margin-bottom:4px}
+.readout .rd{font-size:13.5px;color:#c7d6e8;line-height:1.4;margin-top:6px}
+
+.verdict{font-size:15px;font-weight:700;padding:10px 14px;border-radius:10px;line-height:1.4}
+.verdict.good{background:var(--pos-soft);color:#2b7a52;border:1px solid #bfe3ce}
+.verdict.mid{background:var(--amber-soft);color:#9a6b18;border:1px solid #eed9ad}
+.verdict.bad{background:var(--neg-soft);color:#b8442f;border:1px solid #f3c9c1}
+
+.takeaway{margin-top:12px;background:var(--sky-1);border:1px dashed var(--carolina);border-radius:10px;padding:11px 15px;font-size:14.5px;color:var(--navy)}
+.takeaway b{color:var(--carolina-dkr)}
+
+/* mini legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* data table */
+table.dt{width:100%;border-collapse:collapse;font-size:14px}
+table.dt th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-weight:700;font-size:13px}
+table.dt th:first-child{border-radius:8px 0 0 0}table.dt th:last-child{border-radius:0 8px 0 0}
+table.dt td{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--ink)}
+table.dt tr:nth-child(even) td{background:var(--sky-1)}
+table.dt td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--carolina-dkr)}
+
+/* ============================================================
+   COVER
+   ============================================================ */
+.cover-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 90px;
+  background:
+    radial-gradient(900px 600px at 88% 20%, rgba(75,156,211,.16), transparent 60%),
+    linear-gradient(140deg,#ffffff 0%,#eef6fd 100%);
+  overflow:hidden;}
+.cover-badge{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:#fff;border:1px solid var(--sky-3);border-radius:999px;padding:8px 16px;font-weight:800;color:var(--carolina-dkr);font-size:14px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.cover-badge .ci{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--carolina),var(--carolina-dk));color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+.cover h1{font-size:82px;line-height:.98;font-weight:800;color:var(--navy);letter-spacing:-2px}
+.cover h1 .hl{color:var(--carolina-dk);display:block}
+.cover .csub{font-size:22px;color:var(--ink-soft);margin-top:20px;max-width:760px;line-height:1.4;font-weight:500}
+.cover .cmeta{margin-top:36px;display:flex;gap:26px;flex-wrap:wrap}
+.cover .cmeta div{font-size:14px;color:var(--ink-soft)}
+.cover .cmeta b{display:block;color:var(--navy);font-size:16px;font-weight:800;margin-bottom:2px}
+.cover-hint{position:absolute;bottom:34px;left:90px;font-size:14px;color:var(--ink-faint);display:flex;align-items:center;gap:8px}
+.kbd{display:inline-block;background:#fff;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:2px 8px;font-family:var(--mono);font-size:12px;color:var(--navy);font-weight:700}
+/* floating deco dots on cover */
+.deco{position:absolute;border-radius:50%;background:var(--carolina);opacity:.14}
+.d1{width:220px;height:220px;top:-60px;right:-40px}
+.d2{width:120px;height:120px;bottom:60px;right:180px;opacity:.10}
+.d3{width:60px;height:60px;top:120px;right:280px;opacity:.18;background:var(--pos)}
+
+/* ============================================================
+   NAV BAR
+   ============================================================ */
+.navbar{
+  position:fixed;left:0;right:0;bottom:0;height:52px;z-index:50;
+  display:flex;align-items:center;gap:16px;padding:0 22px;
+  background:rgba(9,20,37,.72);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.navbar .brand{color:#cfe0f2;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:9px}
+.navbar .brand .bd{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--carolina),var(--carolina-dk));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.navbar .sec{color:#8fa8c4;font-size:12.5px;font-weight:600;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.navbar .count{color:#cfe0f2;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+.nav-btn{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#dbe8f7;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.nav-btn:hover{background:rgba(75,156,211,.35)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--carolina),var(--pos));z-index:60;width:0;transition:width .3s ease}
+
+/* overview (grid jump) */
+.overview{position:fixed;inset:0;z-index:80;background:rgba(9,20,37,.94);display:none;padding:40px 48px;overflow-y:auto}
+.overview.show{display:block}
+.overview h2{color:#fff;font-size:24px;margin-bottom:20px;font-weight:800}
+.ov-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ov-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;cursor:pointer;color:#cfe0f2;transition:all .15s}
+.ov-item:hover{background:rgba(75,156,211,.3);border-color:var(--carolina)}
+.ov-item .n{font-size:11px;color:#8fa8c4;font-weight:700}
+.ov-item .t{font-size:13px;color:#fff;font-weight:700;margin-top:3px;line-height:1.25}
+.ov-item.tool{border-color:rgba(63,157,109,.5)}
+.ov-item .tg{font-size:10px;color:#7fe3ac;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="app">
+  <div class="scaler" id="scaler">
+    <div class="stage" id="stage">
+<!-- ============ SLIDE 1 · COVER ============ -->
+<section class="slide cover active" data-sec="Welcome" data-title="Title">
+  <div class="cover-wrap">
+    <div class="deco d1"></div><div class="deco d2"></div><div class="deco d3"></div>
+    <div class="cover-badge"><span class="ci">OB</span> Organizational Behavior · Chapter 4</div>
+    <div class="cover">
+      <h1>Job<span class="hl">Satisfaction</span></h1>
+      <div class="csub">The science of how people <b>feel</b> and <b>think</b> about their jobs — and why it drives performance, commitment, and a good life. A live, interactive walkthrough.</div>
+      <div class="cmeta">
+        <div><b>Improving Performance &amp; Commitment</b>Colquitt · LePine · Wesson</div>
+        <div><b>10 live tools</b>No coding needed — just click &amp; slide</div>
+        <div><b>Learning goals 4.1 → 4.8</b>The entire chapter, end to end</div>
+      </div>
+    </div>
+    <div class="cover-hint"><span class="kbd">→</span> or <span class="kbd">Space</span> to advance &nbsp;·&nbsp; <span class="kbd">O</span> for slide overview &nbsp;·&nbsp; <span class="kbd">F</span> fullscreen</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 · LEARNING GOALS ============ -->
+<section class="slide" data-sec="Roadmap" data-title="Learning Goals">
+  <div class="eyebrow"><span class="kicker">Chapter Roadmap</span></div>
+  <h1 class="title">Eight questions this chapter answers</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <div class="term-grid" style="grid-template-columns:1fr 1fr;gap:12px 18px">
+      <div class="card tint"><div class="card-h">4.1 · Definition</div><p>What <b>is</b> job satisfaction?</p></div>
+      <div class="card tint"><div class="card-h">4.2 · Values</div><p>What are values, and how do they shape satisfaction?</p></div>
+      <div class="card tint"><div class="card-h">4.3 · Facets</div><p>Which specific parts of a job do we weigh?</p></div>
+      <div class="card tint"><div class="card-h">4.4 · The work itself</div><p>What makes the tasks themselves satisfying?</p></div>
+      <div class="card tint"><div class="card-h">4.5 · Day-to-day</div><p>How do daily events move satisfaction?</p></div>
+      <div class="card tint"><div class="card-h">4.6 · Mood &amp; emotion</div><p>What forms do feelings at work take?</p></div>
+      <div class="card tint"><div class="card-h">4.7 · Why it matters</div><p>Effects on performance, commitment &amp; life.</p></div>
+      <div class="card tint"><div class="card-h">4.8 · Measuring it</div><p>How do organizations track satisfaction?</p></div>
+    </div>
+    <div class="takeaway" style="margin-top:16px">Watch for the green <b>LIVE TOOL</b> badge — those slides are hands-on apps you can run right here in the deck.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 · WHERE IT FITS ============ -->
+<section class="slide" data-sec="Big Picture" data-title="Where It Fits">
+  <div class="eyebrow"><span class="kicker">The Integrative Model of OB</span></div>
+  <h1 class="title">Job satisfaction is an <span class="accent">individual mechanism</span></h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2v">
+    <div class="stack">
+      <p class="lead">In the book's model, job satisfaction sits between everything that <em>shapes</em> a person's work life and the two outcomes the whole course is chasing.</p>
+      <ul class="blist">
+        <li><b>Inputs:</b> culture, structure, leadership, teams, ability, personality — all flow inward.</li>
+        <li><b>Job satisfaction</b> is one of several individual mechanisms (with stress, motivation, trust, decision making).</li>
+        <li><b>Outputs:</b> it directly affects <b>job performance</b> and <b>organizational commitment</b>.</li>
+      </ul>
+      <div class="callout"><div class="clabel">The claim of the chapter</div><p>Satisfied employees who feel positive at work tend to <b>perform better</b> and <b>stay longer</b>.</p></div>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <div class="card-h" style="color:#9eccf0">Flow of influence</div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center;font-weight:800;font-size:16px;text-align:center">
+        <div style="background:rgba(255,255,255,.10);padding:12px 18px;border-radius:10px;width:100%">Mechanisms &amp; Characteristics</div>
+        <div style="color:#7fe3ac;font-size:22px">↓</div>
+        <div style="background:var(--carolina);padding:14px 18px;border-radius:10px;width:100%;box-shadow:0 6px 18px rgba(0,0,0,.25)">JOB SATISFACTION</div>
+        <div style="color:#7fe3ac;font-size:22px">↓</div>
+        <div style="background:rgba(255,255,255,.10);padding:12px 18px;border-radius:10px;width:100%">Job Performance &nbsp;·&nbsp; Org. Commitment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 · CASE ============ -->
+<section class="slide" data-sec="Opening Case" data-title="Activision Blizzard">
+  <div class="eyebrow"><span class="kicker">Opening Case</span></div>
+  <h1 class="title">Activision Blizzard: "make every day more fun"</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">One of the world's largest gaming companies — and a repeat name on <em>Fortune</em>'s 100 Best Companies to Work For.</p>
+      <ul class="blist">
+        <li>A <b>meaningful mission</b> (bringing fun to millions) gives the work significance.</li>
+        <li><b>Voice:</b> the culture invites employees to speak up, even on controversial issues.</li>
+        <li><b>Promotion from within:</b> people move across roles to "find their spot."</li>
+        <li><b>Growth everywhere:</b> classes from screenwriting to swordsmanship build discipline and morale.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="card-h">Cool job titles</div><p>"Loremasters" keep the plots, mythos, and backstories of every game consistent across editions — a title that itself signals meaningful work.</p></div>
+      <div class="callout neg"><div class="clabel">The dark side we'll revisit</div><p>Work this engrossing invites <b>long "crunch" hours</b> — meaningful work can pull people to stay longer than they should.</p></div>
+      <p class="tiny">We'll come back to this case at the end to explain it with theory.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5 · DEFINITION ============ -->
+<section class="slide" data-sec="4.1 What Is It" data-title="Definition">
+  <div class="eyebrow"><span class="goal-tag">4.1</span><span class="kicker">What Is Job Satisfaction?</span></div>
+  <h1 class="title">A pleasurable emotional state</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <div class="callout" style="margin-bottom:18px"><div class="clabel">Definition</div><p style="font-size:19px"><b>Job satisfaction</b> is a pleasurable emotional state resulting from the appraisal of one's job or job experiences — how you <em>feel</em> about your job and what you <em>think</em> about it.</p></div>
+    <div class="cols c2">
+      <div class="card pos-flag" style="border-top:4px solid var(--pos)"><h3 style="color:#2b7a52">High satisfaction</h3><p>Positive feelings when you think about your duties or take part in your tasks.</p></div>
+      <div class="card" style="border-top:4px solid var(--neg)"><h3 style="color:#b8442f">Low satisfaction</h3><p>Negative feelings when you think about your duties or take part in your tasks.</p></div>
+    </div>
+    <div class="takeaway" style="margin-top:18px">Satisfaction has <b>two parts</b> — a rational appraisal (what you think) and an emotional core (what you feel). Keep both in mind; the whole chapter is built on them.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 · TRENDS ============ -->
+<section class="slide" data-sec="4.1 What Is It" data-title="Satisfaction Is Getting Rarer">
+  <div class="eyebrow"><span class="goal-tag">4.1</span><span class="kicker">A Worrying Trend</span></div>
+  <h1 class="title">Satisfied employees are getting rarer</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <div class="stat-row" style="margin-bottom:20px">
+      <div class="stat"><div class="num">45%</div><div class="lab">of Americans satisfied with their jobs (recent survey)</div></div>
+      <div class="stat"><div class="num">61%</div><div class="lab">were satisfied two decades earlier</div></div>
+      <div class="stat"><div class="num">51%</div><div class="lab">find their work interesting</div></div>
+    </div>
+    <div class="cols c2">
+      <div class="card tint"><div class="card-h">Also declining</div>
+        <ul class="blist tight" style="margin-top:4px"><li>Satisfied with their <b>boss</b> — 51%</li><li>Like their <b>coworkers</b> — 57%</li></ul>
+      </div>
+      <div class="callout"><div class="clabel">Why it matters</div><p>Reversing the slide requires understanding <b>exactly what drives</b> satisfaction. That's the rest of the chapter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7 · VALUES INTRO ============ -->
+<section class="slide" data-sec="4.2 Values" data-title="Values">
+  <div class="eyebrow"><span class="goal-tag">4.2</span><span class="kicker">Why Some Employees Are More Satisfied</span></div>
+  <h1 class="title">It starts with <span class="accent">values</span></h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2v">
+    <div class="stack">
+      <p class="lead"><b>Values</b> are the things people consciously or subconsciously want to seek or attain.</p>
+      <p class="body">Ask yourself: what do you want your job to <em>give</em> you? A good wage? A sense of achievement? Colleagues who are fun to be around? Your answers are your values — and they fall into a handful of general categories.</p>
+      <div class="callout"><div class="clabel">The core idea</div><p>Employees are satisfied when their job <b>provides the things they value</b>.</p></div>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div class="card-h" style="color:#9eccf0">Values change with life stage</div>
+      <ul class="blist tight" style="color:#dbe8f7">
+        <li style="color:#eaf2fb">Part-time student? You may value <b style="color:#fff">enjoyable coworkers</b>.</li>
+        <li style="color:#eaf2fb">Starting a family? <b style="color:#fff">Salary &amp; promotions</b> get critical.</li>
+        <li style="color:#eaf2fb">Mid-career? Maybe <b style="color:#fff">helping others</b> or creative expression.</li>
+      </ul>
+      <p style="color:#9fb6d0;font-size:13.5px;line-height:1.4">Different people value different things — and your own "top five" shifts over a working life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8 · TABLE 4-1 ============ -->
+<section class="slide" data-sec="4.2 Values" data-title="Commonly Assessed Work Values">
+  <div class="eyebrow"><span class="goal-tag">4.2</span><span class="kicker">Table 4-1</span></div>
+  <h1 class="title sm">Commonly assessed work values</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <div class="term-grid" style="grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div class="card"><div class="card-h">Pay</div><p>High salary · Secure salary</p></div>
+      <div class="card"><div class="card-h">Promotions</div><p>Frequent · Based on ability</p></div>
+      <div class="card"><div class="card-h">Supervision</div><p>Good relations · Praise for good work</p></div>
+      <div class="card"><div class="card-h">Coworkers</div><p>Enjoyable · Responsible</p></div>
+      <div class="card" style="border-left:4px solid var(--carolina)"><div class="card-h">Work Itself</div><p>Ability use · Freedom · Intellectual stimulation · Creative expression · Achievement</p></div>
+      <div class="card"><div class="card-h">Altruism</div><p>Helping others · Moral causes</p></div>
+      <div class="card"><div class="card-h">Status</div><p>Prestige · Power · Fame</p></div>
+      <div class="card"><div class="card-h">Environment</div><p>Comfort · Safety</p></div>
+      <div class="card tint" style="display:grid;place-items:center;text-align:center"><p style="color:var(--navy);font-weight:800;font-size:15px">Key question:<br>Which matter most to <em style="color:var(--carolina-dkr)">you</em>?</p></div>
+    </div>
+    <p class="tiny" style="margin-top:14px">Not every value shows up in every job. Pay, promotions, supervision, coworkers, and the work itself are the ones we track across almost all jobs — coming up next.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9 · VALUE-PERCEPT THEORY ============ -->
+<section class="slide" data-sec="4.2 Values" data-title="Value-Percept Theory">
+  <div class="eyebrow"><span class="goal-tag">4.2</span><span class="kicker">Value Fulfillment</span></div>
+  <h1 class="title">Value-percept theory</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">Satisfaction depends on whether you <em>perceive</em> that your job supplies the things you value. In equation form:</p>
+    <div class="card navy" style="text-align:center;padding:26px;margin:10px 0 18px">
+      <div style="font-size:30px;font-weight:800;letter-spacing:.5px">Dissatisfaction = ( V<sub>want</sub> − V<sub>have</sub> ) × V<sub>importance</sub></div>
+    </div>
+    <div class="cols c3">
+      <div class="card"><div class="card-h" style="color:var(--carolina-dkr)">V<sub>want</sub></div><p>How much of a value you <b>want</b> from the job.</p></div>
+      <div class="card"><div class="card-h" style="color:var(--carolina-dkr)">V<sub>have</sub></div><p>How much the job actually <b>supplies</b>.</p></div>
+      <div class="card"><div class="card-h" style="color:var(--carolina-dkr)">V<sub>importance</sub></div><p>How much the value <b>matters</b> to you.</p></div>
+    </div>
+    <div class="callout" style="margin-top:16px"><div class="clabel">The multiplier is the key</div><p>A gap only stings if the value is <b>important</b>. Want $70k but earn $50k? That $20k gap barely registers <b>unless pay is one of your top values.</b></p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10 · TOOL 1: VALUE-PERCEPT CALCULATOR ============ -->
+<section class="slide" data-sec="4.2 Values" data-title="TOOL · Value-Percept Calculator" data-tool="1">
+  <div class="eyebrow"><span class="goal-tag">4.2</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Value-Percept Calculator</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Drag the sliders. Watch how the same gap produces very different dissatisfaction depending on how much the value <em>matters</em>.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl">
+          <div class="row"><span class="clab">Value you WANT</span><span class="cval" id="vp-want-v">8</span></div>
+          <input type="range" id="vp-want" min="0" max="10" step="0.5" value="8">
+        </div>
+        <div class="ctrl">
+          <div class="row"><span class="clab">Value you HAVE</span><span class="cval" id="vp-have-v">3</span></div>
+          <input type="range" id="vp-have" min="0" max="10" step="0.5" value="3">
+        </div>
+        <div class="ctrl">
+          <div class="row"><span class="clab">IMPORTANCE to you</span><span class="cval" id="vp-imp-v">9</span></div>
+          <input type="range" id="vp-imp" min="0" max="10" step="0.5" value="9">
+        </div>
+        <div class="readout">
+          <div class="rl">Dissatisfaction score</div>
+          <div class="big neg" id="vp-out">45</div>
+          <div class="rd" id="vp-msg">A large gap on a value you care about → strong dissatisfaction.</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn ghost sm" id="vp-p1">Pay-obsessed</button>
+          <button class="btn ghost sm" id="vp-p2">Pay doesn't matter</button>
+        </div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-vp" width="760" height="470"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11 · FACETS INTRO ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Facets of Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Specific Facets</span></div>
+  <h1 class="title">A job isn't one thing — it's five <span class="accent">facets</span></h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">We don't evaluate a job as a single blob. We run the "want vs. have" comparison on each part, then add them into <b>overall</b> satisfaction (Figure 4-1).</p>
+    <div class="visaf-row" style="margin-top:14px">
+      <div class="vbadge"><div class="lt" style="font-size:16px">Pay</div><div><div class="vt">Pay</div><div class="vd">Fair &amp; adequate?</div></div></div>
+      <div class="vbadge"><div class="lt" style="font-size:12px">Promo</div><div><div class="vt">Promotion</div><div class="vd">Frequent &amp; fair?</div></div></div>
+      <div class="vbadge"><div class="lt" style="font-size:13px">Sup</div><div><div class="vt">Supervision</div><div class="vd">Good boss?</div></div></div>
+      <div class="vbadge"><div class="lt" style="font-size:11px">Cowk</div><div><div class="vt">Coworkers</div><div class="vd">Fun &amp; capable?</div></div></div>
+      <div class="vbadge" style="border-color:var(--carolina)"><div class="lt" style="font-size:12px">Work</div><div><div class="vt">Work itself</div><div class="vd">Enjoyable tasks?</div></div></div>
+    </div>
+    <div class="takeaway" style="margin-top:16px">Two people can be equally satisfied for opposite reasons — one loves the pay and the boss, the other loves the coworkers and the tasks. We'll see which facet matters most in Figure 4-2.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12 · PAY SATISFACTION ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Pay Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Facet 1 of 5</span></div>
+  <h1 class="title">Pay satisfaction</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Feelings about pay — is it as much as you deserve, secure, and adequate for both needs and luxuries?</p>
+      <ul class="blist">
+        <li>Based on a <b>comparison</b>: the pay you want vs. the pay you get.</li>
+        <li>More money is usually better — but people anchor to their <b>duties</b> and to <b>comparable colleagues</b>.</li>
+        <li>So even non-millionaires can be quite satisfied with their pay.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">Example · NuStar Energy</div>
+      <p style="font-size:16px">Pays above the industry average, with merit pay and equity grants for non-executives — and bonuses are all-or-nothing for everyone. Those policies make standing next to hot asphalt in a flame-retardant suit far more bearable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13 · PROMOTION SATISFACTION ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Promotion Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Facet 2 of 5</span></div>
+  <h1 class="title">Promotion satisfaction</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Feelings about promotion policies and how they're carried out — frequent, fair, and based on ability?</p>
+      <ul class="blist">
+        <li>Unlike pay, <b>not everyone wants</b> frequent promotions — more responsibility, more hours.</li>
+        <li>But many value them for growth, better wages, and prestige.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">Example · Nordstrom</div>
+      <p style="font-size:16px">New sales clerks are often promoted within a year, with potential leaders fast-tracked. Five of nine executive-committee members started on the sales floor. "Leadership is grounded in experience."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14 · SUPERVISION SATISFACTION ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Supervision Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Facet 3 of 5</span></div>
+  <h1 class="title">Supervision satisfaction</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Feelings about your boss — competent, polite, a good communicator (vs. lazy, annoying, and too distant)?</p>
+      <p class="body">Employees ask two questions about a supervisor:</p>
+      <ul class="blist">
+        <li><b>"Can they help me get what I value?"</b> — rewards, resources, protection from distractions.</li>
+        <li><b>"Are they generally likable?"</b> — good personality, values similar to yours.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">Example · General Mills</div>
+      <p style="font-size:16px">Leadership development at the General Mills Institute plus job rotation to broaden managers. "A manager three roles ago is still putting in good words for me — and I've started doing the same."</p>
+    </div>
+  </div>
+</section>
+<!-- ============ SLIDE 15 · COWORKER SATISFACTION ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Coworker Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Facet 4 of 5</span></div>
+  <h1 class="title">Coworker satisfaction</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Feelings about fellow employees — smart, responsible, helpful, fun (vs. lazy, gossipy, unpleasant, boring)?</p>
+      <ul class="blist">
+        <li><b>"Can they help me do my job?"</b> — we rely on coworkers to get work done.</li>
+        <li><b>"Do I enjoy being around them?"</b> — we spend as much time with coworkers as with family.</li>
+        <li>Pleasant coworkers make the week fly; annoying ones make a day feel like an eternity.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">Example · Perkins Coie</div>
+      <p style="font-size:16px">This law firm builds secret "happiness committees" — small groups that leave surprise gifts at coworkers' desks. The twist? The rosters are kept secret from the rank-and-file.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 16 · WORK ITSELF ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Satisfaction With the Work Itself">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Facet 5 of 5</span></div>
+  <h1 class="title">Satisfaction with the <span class="accent">work itself</span></h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Feelings about your actual tasks — challenging, interesting, respected, skill-using (vs. dull, repetitive, uncomfortable)?</p>
+      <ul class="blist">
+        <li>The other four facets are about <b>outcomes</b> (pay, promotions) and <b>people</b> (bosses, coworkers).</li>
+        <li>This one is about what you <b>actually do</b> — and no boss can offset 40+ hours of boredom.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">Example · DreamWorks Animation</div>
+      <p style="font-size:16px">Free drawing, sculpting, and improv classes, plus "Life's a Pitch" workshops. CEO Jeffrey Katzenberg: "If you love your work, and you love coming to work, then the work will be exceptional."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 17 · TOOL 2: OVERALL SATISFACTION BUILDER ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="TOOL · Overall Satisfaction Builder" data-tool="2">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Overall Satisfaction Builder</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Set your satisfaction with each facet. The five combine into <em>overall</em> satisfaction — weighted by how strongly each one actually predicts it (Figure 4-2).</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl"><div class="row"><span class="clab">Pay</span><span class="cval" id="os-pay-v">60</span></div><input type="range" id="os-pay" min="0" max="100" value="60"><div class="csub">weight .21 · weak–moderate</div></div>
+        <div class="ctrl"><div class="row"><span class="clab">Promotion</span><span class="cval" id="os-promo-v">55</span></div><input type="range" id="os-promo" min="0" max="100" value="55"><div class="csub">weight .39 · moderate</div></div>
+        <div class="ctrl"><div class="row"><span class="clab">Supervision</span><span class="cval" id="os-sup-v">70</span></div><input type="range" id="os-sup" min="0" max="100" value="70"><div class="csub">weight .52 · strong</div></div>
+        <div class="ctrl"><div class="row"><span class="clab">Coworkers</span><span class="cval" id="os-cow-v">75</span></div><input type="range" id="os-cow" min="0" max="100" value="75"><div class="csub">weight .51 · strong</div></div>
+        <div class="ctrl" style="border-color:var(--carolina)"><div class="row"><span class="clab">Work itself</span><span class="cval" id="os-work-v">50</span></div><input type="range" id="os-work" min="0" max="100" value="50"><div class="csub">weight .70 · strongest driver</div></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-os" width="760" height="470"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 18 · FIGURE 4-2 ============ -->
+<section class="slide" data-sec="4.3 Facets" data-title="Which Facet Matters Most?">
+  <div class="eyebrow"><span class="goal-tag">4.3</span><span class="kicker">Figure 4-2 · The Verdict</span></div>
+  <h1 class="title sm">The work itself wins by a mile</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2v">
+    <div class="stack">
+      <p class="lead">Correlations between each facet and overall satisfaction (.10 weak · .30 moderate · .50 strong):</p>
+      <div class="stack" style="gap:9px">
+        <div class="card" style="padding:11px 16px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid var(--carolina)"><b style="color:var(--navy)">Work itself</b><span class="chip pos">.70 · strongest</span></div>
+        <div class="card" style="padding:11px 16px;display:flex;justify-content:space-between;align-items:center"><b style="color:var(--navy)">Supervision</b><span class="chip pos">.52 · strong</span></div>
+        <div class="card" style="padding:11px 16px;display:flex;justify-content:space-between;align-items:center"><b style="color:var(--navy)">Coworkers</b><span class="chip pos">.51 · strong</span></div>
+        <div class="card" style="padding:11px 16px;display:flex;justify-content:space-between;align-items:center"><b style="color:var(--navy)">Promotion</b><span class="chip">.39 · moderate</span></div>
+        <div class="card" style="padding:11px 16px;display:flex;justify-content:space-between;align-items:center"><b style="color:var(--navy)">Pay</b><span class="chip">.21 · weak–moderate</span></div>
+      </div>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div class="card-h" style="color:#9eccf0">Why? Do the math on a week</div>
+      <div style="font-size:15px;line-height:1.55;color:#dbe8f7">A workweek ≈ <b style="color:#fff">2,400 minutes.</b><br><br>How many do you spend thinking about your <b style="color:#fff">pay</b>? Maybe 20.<br>With people (bosses, coworkers)? ~<b style="color:#fff">600.</b><br><br>That leaves <b style="color:#7fe3ac">~1,800 minutes</b> for just you and your work. Hard to be satisfied if you don't like what you do.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 19 · SCIENTIFIC MANAGEMENT ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="Why Boring Jobs Backfire">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Satisfaction With the Work Itself</span></div>
+  <h1 class="title">Boring jobs are easier — not better</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">In the 1950s–60s, researchers reacted against <b>scientific management</b>: simplify and specialize tasks, use time-and-motion studies for efficiency.</p>
+      <ul class="blist">
+        <li>The goal was more output with fewer skills required.</li>
+        <li>Instead, simplified routine jobs <b>lowered satisfaction</b> and raised absenteeism and turnover.</li>
+      </ul>
+    </div>
+    <div class="callout neg" style="align-self:center"><div class="clabel">The lesson</div><p style="font-size:18px">Making work idiot-proof also makes it <b>joyless</b>. So which task features actually make work satisfying? Enter the three critical psychological states.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 20 · THREE PSYCHOLOGICAL STATES ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="Three Critical Psychological States">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">What Makes Work Satisfying</span></div>
+  <h1 class="title">Three critical psychological states</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">Think of a time you felt truly proud of a job well done — you were feeling all three at once.</p>
+    <div class="cols c3" style="margin-top:12px">
+      <div class="card" style="border-top:4px solid var(--carolina)"><div class="card-h">Meaningfulness of work</div><p>The work "counts" in your system of beliefs. Trivial tasks satisfy less than work that helps the org or society.</p></div>
+      <div class="card" style="border-top:4px solid var(--carolina)"><div class="card-h">Responsibility for outcomes</div><p>You feel you're a <b>key driver</b> of the quality — not just following procedures or riding others' work.</p></div>
+      <div class="card" style="border-top:4px solid var(--carolina)"><div class="card-h">Knowledge of results</div><p>You know how well (or poorly) you're doing — many people never learn their mistakes or wins.</p></div>
+    </div>
+    <div class="takeaway" style="margin-top:16px">Next question: <b>which job features</b> create these three states? That's job characteristics theory.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 21 · VISAF INTRO ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="Job Characteristics Theory (VISAF)">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Job Characteristics Theory · Figure 4-3</span></div>
+  <h1 class="title">Five core characteristics: <span class="accent">VISAF</span></h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">Five features of a job drive the three psychological states — and thus satisfaction with the work itself.</p>
+    <div class="visaf-row" style="margin:14px 0">
+      <div class="vbadge"><div class="lt">V</div><div><div class="vt">Variety</div><div class="vd">Different skills</div></div></div>
+      <div class="vbadge"><div class="lt">I</div><div><div class="vt">Identity</div><div class="vd">Whole piece</div></div></div>
+      <div class="vbadge"><div class="lt">S</div><div><div class="vt">Significance</div><div class="vd">Impact on others</div></div></div>
+      <div class="vbadge"><div class="lt">A</div><div><div class="vt">Autonomy</div><div class="vd">Freedom</div></div></div>
+      <div class="vbadge"><div class="lt">F</div><div><div class="vt">Feedback</div><div class="vd">From the job</div></div></div>
+    </div>
+    <div class="cols c3" style="flex:0">
+      <div class="callout" style="margin:0"><div class="clabel">V · I · S →</div><p><b>Meaningfulness</b> of work</p></div>
+      <div class="callout" style="margin:0"><div class="clabel">A →</div><p><b>Responsibility</b> for outcomes</p></div>
+      <div class="callout" style="margin:0"><div class="clabel">F →</div><p><b>Knowledge</b> of results</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 22 · VARIETY ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="V · Variety">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Core Characteristic · V</span></div>
+  <h1 class="title"><span class="accent">Variety</span> — many skills, not just many tasks</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">The degree to which a job requires different activities using different <b>skills and talents</b>.</p>
+      <ul class="blist">
+        <li>High variety = almost every workday differs; little monotony.</li>
+        <li>Caution: many <em>boring</em> tasks (nuts onto bolts) isn't variety — the skills must differ.</li>
+      </ul>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <div class="card-h" style="color:#9eccf0">Variety is wired into us</div>
+      <p style="color:#dbe8f7;font-size:15.5px;line-height:1.5">A novel stimulus makes the brain release <b style="color:#fff">dopamine</b>, which we find pleasurable — but dopamine declines with age. Novel, challenging experiences protect the system. "The satisfaction after handling unexpected tasks is your brain's signal you're doing what nature designed you to do."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 23 · IDENTITY ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="I · Identity">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Core Characteristic · I</span></div>
+  <h1 class="title"><span class="accent">Identity</span> — a whole, finished piece</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">The degree to which a job requires completing a whole, identifiable piece of work from start to finish with a visible outcome.</p>
+      <ul class="blist">
+        <li>High identity: you can point at something and say <b>"There, I did that."</b></li>
+        <li>You feel a clear sense of beginning and <b>closure</b>.</li>
+      </ul>
+    </div>
+    <div class="callout" style="align-self:center"><div class="clabel">Ask yourself</div><p style="font-size:18px">Ever work a long time on a project but never quite finish it? If that lack of closure bugs you, <b>identity matters to you.</b></p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 24 · SIGNIFICANCE ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="S · Significance">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Core Characteristic · S</span></div>
+  <h1 class="title"><span class="accent">Significance</span> — this job really matters</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">The degree to which a job has a substantial impact on the lives of others, especially people in the world at large.</p>
+      <ul class="blist">
+        <li>Almost any job is important if it puts food on a table.</li>
+        <li>But significance is <b>more</b>: the belief this work <em>really matters</em> — that others value it.</li>
+        <li>The sense that if the job vanished, society would be worse off.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">On screen · Ocean's 8</div>
+      <p style="font-size:16px">Investigator John Frazier enjoys his job partly through <b>variety</b> — every case is different, especially a stolen $150M necklace. "You never know what tomorrow will bring," and that prospect engages him.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 25 · AUTONOMY ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="A · Autonomy">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Core Characteristic · A</span></div>
+  <h1 class="title"><span class="accent">Autonomy</span> — freedom &amp; discretion</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">The degree to which a job provides freedom, independence, and discretion in how the work gets done.</p>
+      <ul class="blist">
+        <li>You see outcomes as the product of <b>your</b> efforts, not a manual's instructions.</li>
+        <li>Includes freedom over timing, scheduling, sequencing, and methods.</li>
+      </ul>
+    </div>
+    <div class="callout" style="align-self:center"><div class="clabel">In plain terms</div><p style="font-size:18px">Autonomy is the difference between <b>"a long leash"</b> and being <b>"micromanaged."</b> Even a jazz musician — all that discipline — has huge autonomy.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 26 · FEEDBACK ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="F · Feedback">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Core Characteristic · F</span></div>
+  <h1 class="title"><span class="accent">Feedback</span> — from the job, not the boss</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">The degree to which doing the activities gives you clear information about how well you're performing.</p>
+      <ul class="blist">
+        <li>Critical distinction: feedback <b>directly from the job</b> — not from a coworker or boss.</li>
+        <li>Formal appraisals happen once or twice a year; the job's own feedback can come <b>every day</b>.</li>
+      </ul>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <div class="card-h" style="color:#9eccf0">How strong is the effect?</div>
+      <p style="color:#dbe8f7;font-size:15.5px;line-height:1.5">Meta-analyses of ~<b style="color:#fff">200 studies</b> and ~<b style="color:#fff">90,000 people</b> show the five core characteristics are <b style="color:#7fe3ac">moderately to strongly</b> related to satisfaction with the work itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 27 · TOOL 3: JCT DIAGRAM ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="TOOL · Job Characteristics Diagram" data-tool="3">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Job Characteristics Theory — live diagram</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Slide each characteristic. Watch the three psychological states light up and drive satisfaction — and see how <em>growth need strength</em> amplifies it all.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl"><div class="row"><span class="clab">V · Variety</span><span class="cval" id="jc-v-v">6</span></div><input type="range" id="jc-v" min="0" max="10" value="6"></div>
+        <div class="ctrl"><div class="row"><span class="clab">I · Identity</span><span class="cval" id="jc-i-v">6</span></div><input type="range" id="jc-i" min="0" max="10" value="6"></div>
+        <div class="ctrl"><div class="row"><span class="clab">S · Significance</span><span class="cval" id="jc-s-v">6</span></div><input type="range" id="jc-s" min="0" max="10" value="6"></div>
+        <div class="ctrl"><div class="row"><span class="clab">A · Autonomy</span><span class="cval" id="jc-a-v">6</span></div><input type="range" id="jc-a" min="0" max="10" value="6"></div>
+        <div class="ctrl"><div class="row"><span class="clab">F · Feedback</span><span class="cval" id="jc-f-v">6</span></div><input type="range" id="jc-f" min="0" max="10" value="6"></div>
+        <div class="ctrl" style="border-color:var(--amber)"><div class="row"><span class="clab">Growth Need Strength</span><span class="cval" id="jc-g-v">Med</span></div><input type="range" id="jc-g" min="0" max="10" value="5"><div class="csub">the moderator — how much you crave growth</div></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-jct" width="780" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 28 · MODERATORS ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="Moderators · Figure 4-4">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Figure 4-4 · Moderators</span></div>
+  <h1 class="title sm">The characteristics don't affect everyone equally</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Two <b>moderators</b> change how strongly the core characteristics matter:</p>
+      <div class="card"><div class="card-h">Knowledge &amp; skill</div><p>If you lack the ability, more variety and autonomy won't help much.</p></div>
+      <div class="card"><div class="card-h">Growth need strength</div><p>How strongly you crave personal accomplishment and development.</p></div>
+      <ul class="blist tight" style="margin-top:6px">
+        <li>Talented + high growth need → characteristics become <b>even more powerful</b>.</li>
+        <li>Low skill or low growth need → the boost is small.</li>
+      </ul>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div class="card-h" style="color:#9eccf0">The moderator effect (Figure 4-4)</div>
+      <div style="font-size:15px;color:#dbe8f7;line-height:1.5">Both lines rise as job characteristics increase — but the <b style="color:#7fe3ac">High Growth Need</b> line rises much <b>steeper</b> than the <b style="color:#ffd27f">Low Growth Need</b> line.</div>
+      <div style="display:flex;gap:18px;margin-top:4px;font-size:13px;font-weight:700"><span style="color:#7fe3ac">▲ steep = high growth need</span><span style="color:#ffd27f">■ flat = low growth need</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 29 · TOOL 4: SPS CALCULATOR ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="TOOL · Satisfaction Potential (SPS)" data-tool="4">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Satisfaction Potential Score (the OB Assessment)</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Rate a job you've held on each item (1 = very inaccurate → 7 = very accurate). The official formula computes your SPS. Score <b>150+</b> = satisfying.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl"><div class="row"><span class="clab">V1 · draws on many skills</span><span class="cval" id="sp-v1-v">5</span></div><input type="range" id="sp-v1" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">V2 · diverse set of tasks</span><span class="cval" id="sp-v2-v">5</span></div><input type="range" id="sp-v2" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">I1 · start &amp; finish something</span><span class="cval" id="sp-i1-v">5</span></div><input type="range" id="sp-i1" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">I2 · see the end product</span><span class="cval" id="sp-i2-v">5</span></div><input type="range" id="sp-i2" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">S1 · affects a lot of people</span><span class="cval" id="sp-s1-v">5</span></div><input type="range" id="sp-s1" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">S2 · significant to society</span><span class="cval" id="sp-s2-v">5</span></div><input type="range" id="sp-s2" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">A1 · use my own judgment</span><span class="cval" id="sp-a1-v">5</span></div><input type="range" id="sp-a1" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">A2 · freedom &amp; discretion</span><span class="cval" id="sp-a2-v">5</span></div><input type="range" id="sp-a2" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">F1 · doing it shows how I'm doing</span><span class="cval" id="sp-f1-v">5</span></div><input type="range" id="sp-f1" min="1" max="7" value="5"></div>
+        <div class="ctrl"><div class="row"><span class="clab">F2 · easy to know how I'm doing</span><span class="cval" id="sp-f2-v">5</span></div><input type="range" id="sp-f2" min="1" max="7" value="5"></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-sps" width="760" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 30 · ENRICHMENT & CRAFTING ============ -->
+<section class="slide" data-sec="4.4 The Work Itself" data-title="Enrichment &amp; Crafting">
+  <div class="eyebrow"><span class="goal-tag">4.4</span><span class="kicker">Redesigning Work</span></div>
+  <h1 class="title">Two ways to boost the work itself</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="card" style="border-top:4px solid var(--carolina)">
+      <div class="card-h">Job enrichment</div>
+      <h3>Top-down redesign</h3>
+      <p>The organization + consultants expand a job's duties to add variety, identity, autonomy, and so on. Research shows it raises satisfaction, accuracy, and customer satisfaction — though training and labor costs rise.</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--pos)">
+      <div class="card-h">Job crafting</div>
+      <h3>Bottom-up reshaping</h3>
+      <p>Employees don't have to wait. They proactively shape their own jobs — swapping tasks, changing collaborations, or re-envisioning how the work connects to the organization's mission.</p>
+    </div>
+  </div>
+</section>
+<!-- ============ SLIDE 31 · MOOD & EMOTIONS INTRO ============ -->
+<section class="slide" data-sec="4.5 Day-to-Day" data-title="Satisfaction Fluctuates">
+  <div class="eyebrow"><span class="goal-tag">4.5</span><span class="kicker">Mood &amp; Emotions</span></div>
+  <h1 class="title">Even a satisfied employee has bad hours</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">You're satisfied "on average" — but satisfaction rises and falls all day like an emotional stock market.</p>
+      <ul class="blist">
+        <li>Odd, since pay, boss, coworkers, and tasks don't change hour to hour.</li>
+        <li>The key: satisfaction is part <b>rational</b> (careful appraisal) and part <b>emotional</b> (your gut).</li>
+        <li>Two related concepts drive the ebb and flow: <b>mood</b> and <b>emotions</b>.</li>
+      </ul>
+    </div>
+    <div class="callout" style="align-self:center"><div class="clabel">Why managers care</div><p style="font-size:17px">Understanding fluctuations separates <b>long-term problems</b> (boring tasks, bad coworkers) from <b>short-lived blips</b> (one annoying meeting).</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 32 · FIGURE 4-5 ============ -->
+<section class="slide" data-sec="4.5 Day-to-Day" data-title="A Day of Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.5</span><span class="kicker">Figure 4-5</span></div>
+  <h1 class="title sm">One employee, 9 to 5</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">Satisfaction came in relatively high, then ebbed and flowed for eight hours as events hit.</p>
+    <div class="cols c3" style="margin-top:12px">
+      <div class="callout" style="margin:0"><div class="clabel">Drops it</div><p>Annoying email from the boss · returning from lunch · overdue-paperwork phone call.</p></div>
+      <div class="callout pos" style="margin:0"><div class="clabel">Lifts it</div><p>Funny chat with a friend · lunch out · realizing the new project is interesting.</p></div>
+      <div class="callout" style="margin:0"><div class="clabel">The peak</div><p>A challenging brainstorming session — the highest point of the whole day.</p></div>
+    </div>
+    <div class="takeaway" style="margin-top:16px">On the next slide you can <b>press Play</b> and watch this exact day unfold — then we'll name the feelings behind each swing.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 33 · TOOL 5: WORKDAY SIMULATOR ============ -->
+<section class="slide" data-sec="4.5 Day-to-Day" data-title="TOOL · Workday Satisfaction Simulator" data-tool="5">
+  <div class="eyebrow"><span class="goal-tag">4.5</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Workday Satisfaction Simulator</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Press Play to watch a real workday's satisfaction rise and fall event by event — the emotional stock market of Figure 4-5.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="btn-row">
+          <button class="btn pos" id="day-play">▶ Play the day</button>
+          <button class="btn ghost sm" id="day-reset">Reset</button>
+        </div>
+        <div class="readout">
+          <div class="rl">Time · <span id="day-clock">9:00 AM</span></div>
+          <div class="big" id="day-level" style="color:#9eccf0">—</div>
+          <div class="rd" id="day-event">Press Play to begin the day.</div>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <div class="card-h">Mood vs. emotion</div>
+          <p style="font-size:13.5px"><b>Emotions</b> are short, intense, aimed at a cause ("angry at my boss"). <b>Moods</b> are milder and lingering ("just feeling grouchy"). Emotions trigger the swings; moods color the stretches between.</p>
+        </div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-day" width="780" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 34 · MOODS AXES ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Two Dimensions of Mood">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">What Are Moods?</span></div>
+  <h1 class="title">Mood has two dimensions</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead"><b>Moods</b> are states of feeling — mild, lasting, and not clearly aimed at anything.</p>
+      <p class="body">You can't just call moods "good" or "bad." Serene and enthusiastic are both "good" but feel totally different. Bored and hostile are both "bad" but feel nothing alike. So we use two axes:</p>
+      <div class="card" style="border-left:4px solid var(--pos)"><div class="card-h">Pleasantness</div><p>Pleasant ("good mood") ↔ unpleasant ("bad mood") — the horizontal axis.</p></div>
+      <div class="card" style="border-left:4px solid var(--amber)"><div class="card-h">Activation</div><p>Activated &amp; aroused ↔ deactivated &amp; unaroused — the vertical axis.</p></div>
+    </div>
+    <div class="callout" style="align-self:center"><div class="clabel">Some moods are neither</div><p style="font-size:17px">"Surprised/aroused" (high activation) and "quiet/still" (low activation) aren't pleasant <em>or</em> unpleasant — they stay colorless on the map.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 35 · FIGURE 4-6 ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Different Kinds of Mood">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">Figure 4-6 · The Mood Map</span></div>
+  <h1 class="title sm">The circumplex of mood</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <div class="card" style="border-left:4px solid var(--pos)"><div class="card-h" style="color:#2b7a52">Most intense positive</div><p style="font-size:16px"><b>Enthusiastic · Excited · Elated</b> — "Wow, you're in a great mood!"</p></div>
+      <div class="card" style="border-left:4px solid var(--neg)"><div class="card-h" style="color:#b8442f">Most intense negative</div><p style="font-size:16px"><b>Hostile · Nervous · Annoyed</b> — "What's gotten into you?"</p></div>
+      <p class="body">Between them sit calm/content, happy/pleased, bored/sluggish, and grouchy/sad — each in its own quadrant of pleasantness × activation.</p>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <div class="card-h" style="color:#9eccf0">Try it live next</div>
+      <p style="color:#dbe8f7;font-size:16px;line-height:1.5">The next slide is an <b style="color:#7fe3ac">interactive mood map</b> — drag a point anywhere and it names the mood you'd be in, and whether it's a good, bad, or neutral one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 36 · TOOL 6: MOOD CIRCUMPLEX ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="TOOL · Mood Circumplex" data-tool="6">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Mood Circumplex — drag to explore</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Drag the dot around the map (or use the sliders). It names your mood from its position on pleasantness × activation.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl"><div class="row"><span class="clab">Pleasantness</span><span class="cval" id="md-x-v">+3</span></div><input type="range" id="md-x" min="-10" max="10" value="6"><div class="csub">unpleasant ← → pleasant</div></div>
+        <div class="ctrl"><div class="row"><span class="clab">Activation</span><span class="cval" id="md-y-v">+5</span></div><input type="range" id="md-y" min="-10" max="10" value="6"><div class="csub">deactivated ← → activated</div></div>
+        <div class="readout">
+          <div class="rl">Your mood right now</div>
+          <div class="big" id="md-name" style="font-size:28px;color:#7fe3ac">Enthusiastic</div>
+          <div class="rd" id="md-desc">High activation + pleasant = the most intense positive mood.</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--pos)"></i>Pleasant</span><span><i style="background:var(--neg)"></i>Unpleasant</span><span><i style="background:#c3ccd6"></i>Neutral</span></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-mood" width="640" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 37 · PERKS ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Fostering Positive Moods">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">Boosting Daily Mood</span></div>
+  <h1 class="title">Companies engineer good moods</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <div class="card tint"><div class="card-h">Quicken Loans</div><p>Razor scooters to zip around HQ, scratch-and-sniff wallpaper, and graffiti by local artists.</p></div>
+      <div class="card tint"><div class="card-h">Booz Allen Hamilton</div><p>Ice cream socials, pet photo contests, and hula lessons.</p></div>
+    </div>
+    <div class="callout" style="align-self:center"><div class="clabel">Keep it in perspective</div><p style="font-size:17px">These perks won't rival pay, supervision, coworkers, or the work itself for satisfaction — but they <b>lift moods</b> during a given workday. The most intense positive moods still come from the <b>work</b> itself.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 38 · FLOW ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Flow">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">Peak Positive Mood</span></div>
+  <h1 class="title"><span class="accent">Flow</span> — total immersion, "in the zone"</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">The most intense positive moods come straight from work — and often produce <b>flow</b>, where you lose track of time.</p>
+      <p class="body">Two conditions must both be met:</p>
+      <ul class="blist">
+        <li>The activity has to be <b>challenging</b>.</li>
+        <li>You must have the <b>skills</b> to meet that challenge.</li>
+      </ul>
+      <p class="body">High challenge × high skill → clarity, control, concentration, enjoyment, and loss of self-consciousness.</p>
+    </div>
+    <div class="callout pos" style="align-self:center"><div class="clabel">Surprising finding</div><p style="font-size:17px">We hit flow <b>more at work than at leisure</b> — TV and small talk lack the challenge. Work tasks high in variety, significance, and autonomy supply it.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 39 · TOOL 7: FLOW ZONE ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="TOOL · Flow Zone Finder" data-tool="7">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Flow Zone Finder</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Set the challenge of a task and your skill for it. Only when <em>both</em> run high do you land in the flow channel.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl"><div class="row"><span class="clab">Challenge of the task</span><span class="cval" id="fl-c-v">8</span></div><input type="range" id="fl-c" min="0" max="10" value="8"></div>
+        <div class="ctrl"><div class="row"><span class="clab">Your skill for it</span><span class="cval" id="fl-s-v">8</span></div><input type="range" id="fl-s" min="0" max="10" value="8"></div>
+        <div class="readout">
+          <div class="rl">Your state</div>
+          <div class="big" id="fl-state" style="font-size:30px;color:#7fe3ac">FLOW</div>
+          <div class="rd" id="fl-desc">High challenge matched by high skill — total immersion.</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--pos)"></i>Flow</span><span><i style="background:var(--neg)"></i>Anxiety</span><span><i style="background:var(--amber)"></i>Boredom</span><span><i style="background:#c3ccd6"></i>Apathy</span></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-flow" width="640" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 40 · AFFECTIVE EVENTS THEORY ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Affective Events Theory">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">Affective Events Theory</span></div>
+  <h1 class="title">Events → emotions → behaviors</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">Workplace events generate <b>affective reactions</b> that then shape attitudes and behaviors.</p>
+    <div class="cols c3" style="margin-top:14px">
+      <div class="card" style="border-top:4px solid var(--carolina)"><div class="card-h">Event</div><p>Something relevant to your desires happens — an annoying email, a funny chat.</p></div>
+      <div class="card" style="border-top:4px solid var(--carolina)"><div class="card-h">Emotion</div><p>Short, intense, aimed at a cause — "angry <em>at my boss</em>," unlike a vague mood.</p></div>
+      <div class="card" style="border-top:4px solid var(--carolina)"><div class="card-h">Behavior</div><p>Positive emotions → spontaneous citizenship. Negative emotions → counterproductive acts.</p></div>
+    </div>
+    <div class="takeaway" style="margin-top:16px">This is why events cause both the satisfaction swings <em>and</em> spontaneous good or bad behavior at work.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 41 · TABLE 4-2 EMOTIONS ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Kinds of Emotions">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">Table 4-2</span></div>
+  <h1 class="title sm">Positive &amp; negative emotions</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="card" style="border-top:4px solid var(--pos)">
+      <div class="card-h" style="color:#2b7a52">Positive emotions</div>
+      <table class="dt" style="margin-top:4px"><tbody>
+        <tr><td><b>Joy</b></td><td>Great pleasure</td></tr>
+        <tr><td><b>Pride</b></td><td>Credit for achievement</td></tr>
+        <tr><td><b>Relief</b></td><td>A distressing state improved</td></tr>
+        <tr><td><b>Hope</b></td><td>Fearing worst, wanting better</td></tr>
+        <tr><td><b>Love</b></td><td>Desiring / sharing affection</td></tr>
+        <tr><td><b>Compassion</b></td><td>Moved by another's situation</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" style="border-top:4px solid var(--neg)">
+      <div class="card-h" style="color:#b8442f">Negative emotions</div>
+      <table class="dt" style="margin-top:4px"><tbody>
+        <tr><td><b>Anger</b></td><td>A demeaning offense</td></tr>
+        <tr><td><b>Anxiety</b></td><td>An uncertain, vague threat</td></tr>
+        <tr><td><b>Fear</b></td><td>Immediate, concrete danger</td></tr>
+        <tr><td><b>Guilt</b></td><td>Broke a moral code</td></tr>
+        <tr><td><b>Shame</b></td><td>Failed your ideal self</td></tr>
+        <tr><td><b>Sadness / Envy / Disgust</b></td><td>Loss · wanting others' · revulsion</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 42 · EMOTIONAL LABOR ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Emotional Labor &amp; Contagion">
+  <div class="eyebrow"><span class="goal-tag">4.6</span><span class="kicker">Managing Feelings on the Job</span></div>
+  <h1 class="title sm">Emotional labor &amp; emotional contagion</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="card">
+      <div class="card-h">Emotional labor</div>
+      <p>Managing your emotions to do the job — "never let 'em see you sweat." Flight attendants "put on a happy face"; servers act like they're having fun even when they're not.</p>
+    </div>
+    <div class="card">
+      <div class="card-h">Emotional contagion</div>
+      <p>Emotions spread person to person, like a cold. An angry rep can "infect" a customer — making them less likely to view the experience well or spend money.</p>
+    </div>
+    <div class="callout neg" style="grid-column:1/-1;margin-top:2px"><div class="clabel">The catch</div><p style="font-size:16px">Emotional labor looks vital for service — but "bottled-up" emotions can bubble over into outbursts or <b>burnout and exhaustion.</b></p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 43 · SUMMARY FIGURE 4-7 ============ -->
+<section class="slide" data-sec="4.6 Mood &amp; Emotion" data-title="Summary · Figure 4-7">
+  <div class="eyebrow"><span class="kicker">Summary · Figure 4-7</span></div>
+  <h1 class="title sm">Why are some employees more satisfied?</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="card" style="border-top:4px solid var(--carolina)">
+      <div class="card-h">Rational appraisal of the job</div>
+      <p style="font-size:15px">Pay · promotion · supervision · coworkers · and the <b>work itself</b> — which is driven by the five core characteristics (VISAF).</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--amber)">
+      <div class="card-h">Daily fluctuations in feeling</div>
+      <p style="font-size:15px">Positive &amp; negative <b>moods</b> and positive &amp; negative <b>emotions</b> push satisfaction up and down through the day.</p>
+    </div>
+    <div class="callout" style="grid-column:1/-1;margin-top:2px"><div class="clabel">Put together</div><p style="font-size:16.5px">A generally satisfied employee can act unhappy in a moment; a dissatisfied one can act happy. Reading both layers helps managers tell <b>lasting problems from passing blips.</b></p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 44 · HOW IMPORTANT (4.7) ============ -->
+<section class="slide" data-sec="4.7 Why It Matters" data-title="Does It Actually Matter?">
+  <div class="eyebrow"><span class="goal-tag">4.7</span><span class="kicker">How Important Is Job Satisfaction?</span></div>
+  <h1 class="title">"Does job satisfaction really matter?"</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">The book asks the blunt question — does it move the two outcomes the whole model cares about?</p>
+    <div class="stat-row" style="margin-top:14px">
+      <div class="stat"><div class="num" style="color:var(--amber)">.30</div><div class="lab"><b>Job performance</b> — moderate positive effect</div></div>
+      <div class="stat"><div class="num" style="color:var(--pos)">.50</div><div class="lab"><b>Organizational commitment</b> — strong positive effect</div></div>
+      <div class="stat"><div class="num" style="color:var(--carolina-dk)">Life</div><div class="lab">Strong link to overall <b>life satisfaction</b> too</div></div>
+    </div>
+    <div class="takeaway" style="margin-top:16px">Next: exactly <em>how</em> satisfaction feeds performance, commitment, and life — with a tool you can drive.</div>
+  </div>
+</section>
+<!-- ============ SLIDE 45 · FIGURE 4-8 ============ -->
+<section class="slide" data-sec="4.7 Why It Matters" data-title="Effects on Performance &amp; Commitment">
+  <div class="eyebrow"><span class="goal-tag">4.7</span><span class="kicker">Figure 4-8</span></div>
+  <h1 class="title sm">Two payoffs of a satisfied workforce</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="card" style="border-top:4px solid var(--amber)">
+      <div class="card-h">Job performance — moderate (.30)</div>
+      <ul class="blist tight" style="margin-top:4px">
+        <li>Better <b>task performance</b> (fulfilling the job description).</li>
+        <li>More <b>citizenship</b> — positive feelings spark helping.</li>
+        <li>Less <b>counterproductive</b> behavior — fewer temptations to lash out.</li>
+      </ul>
+      <p class="tiny" style="margin-top:6px">Positive feelings boost creativity, problem solving, memory, persistence — and win help from colleagues.</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--pos)">
+      <div class="card-h">Organizational commitment — strong (.50)</div>
+      <ul class="blist tight" style="margin-top:4px">
+        <li>Strong tie to <b>affective</b> commitment — why leave a place you're happy?</li>
+        <li>Strong tie to <b>normative</b> commitment — a felt obligation to "repay."</li>
+        <li><b>Uncorrelated</b> with continuance commitment — satisfaction isn't a cost-based reason to stay.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 46 · TOOL 8: EFFECTS EXPLORER ============ -->
+<section class="slide" data-sec="4.7 Why It Matters" data-title="TOOL · Effects Explorer" data-tool="8">
+  <div class="eyebrow"><span class="goal-tag">4.7</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Effects Explorer — one slider, six outcomes</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Move overall satisfaction and watch each outcome respond by the strength of its real correlation. Notice which bars barely move.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl" style="border-color:var(--carolina)"><div class="row"><span class="clab">Overall job satisfaction</span><span class="cval" id="ef-s-v">75</span></div><input type="range" id="ef-s" min="0" max="100" value="75"></div>
+        <div class="readout">
+          <div class="rl">Predicted life satisfaction</div>
+          <div class="big blue" id="ef-life">78</div>
+          <div class="rd">Job satisfaction is one of the strongest predictors of overall life satisfaction.</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--pos)"></i>Strong .50</span><span><i style="background:var(--amber)"></i>Moderate .30</span><span><i style="background:var(--neg)"></i>Weak .10</span></div>
+        <div class="card" style="padding:11px 14px"><p style="font-size:13px"><b>Continuance commitment</b> hardly reacts — satisfaction gives no cost-based reason to stay put.</p></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-eff" width="780" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 47 · LIFE SATISFACTION & MONEY ============ -->
+<section class="slide" data-sec="4.7 Why It Matters" data-title="Life Satisfaction &amp; Money">
+  <div class="eyebrow"><span class="goal-tag">4.7</span><span class="kicker">Life Satisfaction</span></div>
+  <h1 class="title">Money can't buy happiness — mostly</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Job satisfaction is among the <b>strongest predictors of life satisfaction</b>. "What do you do?" is the first question we ask — feel bad about the answer, and it's hard to feel good about life.</p>
+      <ul class="blist">
+        <li>Increases in job satisfaction help life satisfaction <b>more than raises</b> do.</li>
+        <li>Life satisfaction rises with salary — but only up to about <b>$75,000/year</b>.</li>
+        <li>Past that, more money doesn't seem to bring more happiness.</li>
+      </ul>
+    </div>
+    <div class="callout" style="align-self:center"><div class="clabel">Why the plateau makes sense</div><p style="font-size:17px">Pay is only <b>one facet</b> of satisfaction — and a <b>weak driver</b> at that (r = .21). The work itself, supervision, and coworkers matter far more.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 48 · TOOL 9: MONEY & HAPPINESS ============ -->
+<section class="slide" data-sec="4.7 Why It Matters" data-title="TOOL · Money &amp; Happiness" data-tool="9">
+  <div class="eyebrow"><span class="goal-tag">4.7</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Money &amp; Happiness — find the plateau</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Slide salary up and watch life satisfaction climb — then flatten hard around $75k. Doubling pay past there barely moves the needle.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="ctrl"><div class="row"><span class="clab">Yearly salary</span><span class="cval" id="mn-s-v">$50,000</span></div><input type="range" id="mn-s" min="0" max="150000" step="2500" value="50000"></div>
+        <div class="readout">
+          <div class="rl">Predicted life satisfaction</div>
+          <div class="big pos" id="mn-out">72</div>
+          <div class="rd" id="mn-msg">Real gains here — every raise still helps below the plateau.</div>
+        </div>
+        <div class="card" style="padding:11px 14px"><p style="font-size:13px">The dashed line marks <b>~$75,000</b> — the point where the curve goes nearly flat. Below it, raises matter; above it, they mostly don't.</p></div>
+      </div>
+      <div class="lab-canvas-wrap"><canvas id="cv-money" width="780" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 49 · TABLE 4-3 ============ -->
+<section class="slide" data-sec="4.7 Why It Matters" data-title="How We Spend Our Days">
+  <div class="eyebrow"><span class="goal-tag">4.7</span><span class="kicker">Table 4-3 · The Day Reconstruction Study</span></div>
+  <h1 class="title sm">Where the day goes — and how it feels</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2v">
+    <div class="card" style="padding:14px 16px">
+      <table class="dt"><thead><tr><th>Activity</th><th>Hrs/day</th><th>Positive</th><th>Negative</th></tr></thead>
+      <tbody>
+        <tr><td><b>Working</b></td><td class="n">6.9</td><td class="n">3.62</td><td class="n">0.97</td></tr>
+        <tr><td>Commuting</td><td class="n">1.6</td><td class="n">3.45</td><td class="n">0.89</td></tr>
+        <tr><td>Socializing</td><td class="n">2.3</td><td class="n">4.59</td><td class="n">0.57</td></tr>
+        <tr><td>Relaxing</td><td class="n">2.2</td><td class="n">4.42</td><td class="n">0.51</td></tr>
+        <tr><td>Exercising</td><td class="n">0.2</td><td class="n">4.31</td><td class="n">0.50</td></tr>
+        <tr><td>Intimate relations</td><td class="n">0.2</td><td class="n">5.10</td><td class="n">0.36</td></tr>
+      </tbody></table>
+      <p class="tiny" style="margin-top:8px">Feelings rated 0 (not at all) → 6 (very much).</p>
+    </div>
+    <div class="stack">
+      <div class="callout neg"><div class="clabel">The uncomfortable finding</div><p style="font-size:16px">We spend the <b>most</b> time working — and it delivers the <b>highest negative feelings</b> and the second-lowest positive feelings (only commuting is worse).</p></div>
+      <div class="takeaway" style="margin-top:0">The implication is blunt: to feel better about our <b>days</b>, we need to be more satisfied with our <b>jobs</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 50 · TRACKING ============ -->
+<section class="slide" data-sec="4.8 Measuring It" data-title="Tracking Satisfaction">
+  <div class="eyebrow"><span class="goal-tag">4.8</span><span class="kicker">Application · Tracking Satisfaction</span></div>
+  <h1 class="title">How organizations measure satisfaction</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Three methods: focus groups, interviews, and <b>attitude surveys</b> — the last is usually most accurate and effective.</p>
+      <ul class="blist">
+        <li>Surveys give a <b>snapshot</b>; repeated over time, they reveal <b>trends</b>.</li>
+        <li>They can test the effect of a change by comparing before vs. after.</li>
+        <li>Best practice: <b>anonymous</b>, survey as many people as possible, run by HR or an outside firm.</li>
+      </ul>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-h">The Job Descriptive Index (JDI)</div>
+      <p style="font-size:15.5px">A widely used, well-validated survey covering all five facets — pay, promotion, supervision, coworkers, and the work itself — plus a companion <b>Job in General (JIG)</b> scale for overall satisfaction. Written in plain, simple language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 51 · TABLE 4-4 ============ -->
+<section class="slide" data-sec="4.8 Measuring It" data-title="Inside the JDI">
+  <div class="eyebrow"><span class="goal-tag">4.8</span><span class="kicker">Table 4-4 · How the JDI Asks</span></div>
+  <h1 class="title sm">Just answer Yes / No / ?</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <p class="lead">For each word, decide whether it describes your work: <b>Y</b> yes · <b>N</b> no · <b>?</b> can't decide. Simple by design.</p>
+    <div class="term-grid" style="grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+      <div class="card"><div class="card-h">Pay</div><p>Well-paid · Bad · Barely live on income</p></div>
+      <div class="card"><div class="card-h">Promotion</div><p>Regular promotions · On ability · Opportunities limited</p></div>
+      <div class="card"><div class="card-h">Supervision</div><p>Knows job well · Around when needed · Doesn't supervise enough</p></div>
+      <div class="card"><div class="card-h">Coworkers</div><p>Stimulating · Smart · Unpleasant</p></div>
+      <div class="card" style="border-left:4px solid var(--carolina)"><div class="card-h">Work itself</div><p>Fascinating · Pleasant · Can see my results</p></div>
+      <div class="card"><div class="card-h">Overall (JIG)</div><p>Better than most · Worthwhile · Worse than most</p></div>
+    </div>
+    <div class="takeaway" style="margin-top:14px">Try a mini-JDI on the next slide — answer the words and watch your facet scores build.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 52 · TOOL 10: JDI SURVEY ============ -->
+<section class="slide" data-sec="4.8 Measuring It" data-title="TOOL · Mini Job Descriptive Index" data-tool="10">
+  <div class="eyebrow"><span class="goal-tag">4.8</span><span class="lab-badge"><span class="dot"></span>Live Tool</span></div>
+  <h1 class="title sm">Mini Job Descriptive Index</h1>
+  <div class="lab">
+    <div class="lab-head"><span class="lab-instr">Tap Yes / No / ? for each word about a job you've held. Your five facet scores update live on the right.</span></div>
+    <div class="lab-body">
+      <div class="lab-controls wide" id="jdi-items"><!-- rows built by script --></div>
+      <div class="lab-canvas-wrap"><canvas id="cv-jdi" width="720" height="480"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 53 · KEY TERMS ============ -->
+<section class="slide" data-sec="Reference" data-title="Key Terms">
+  <div class="eyebrow"><span class="kicker">Key Terms · Chapter 4</span></div>
+  <h1 class="title sm">The vocabulary, in one place</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <div class="term-grid">
+      <div class="term"><b>Job satisfaction</b>Pleasurable emotional state from appraising your job. <span class="pg">p.92</span></div>
+      <div class="term"><b>Values</b>What you consciously/subconsciously want. <span class="pg">p.92</span></div>
+      <div class="term"><b>Value-percept theory</b>Satisfaction = perceived supply of what you value. <span class="pg">p.92</span></div>
+      <div class="term"><b>Pay satisfaction</b>Feelings about compensation. <span class="pg">p.94</span></div>
+      <div class="term"><b>Promotion satisfaction</b>Feelings about advancement policies. <span class="pg">p.94</span></div>
+      <div class="term"><b>Supervision satisfaction</b>Feelings about the boss. <span class="pg">p.95</span></div>
+      <div class="term"><b>Coworker satisfaction</b>Feelings about colleagues. <span class="pg">p.95</span></div>
+      <div class="term"><b>Satisfaction with work itself</b>Feelings about the tasks. <span class="pg">p.95</span></div>
+      <div class="term"><b>Job characteristics theory</b>VISAF → satisfying work. <span class="pg">p.98</span></div>
+      <div class="term"><b>Variety · Identity · Significance</b>Drivers of meaningfulness. <span class="pg">p.98–99</span></div>
+      <div class="term"><b>Autonomy</b>Freedom &amp; discretion → responsibility. <span class="pg">p.100</span></div>
+      <div class="term"><b>Feedback</b>Info from the job → knowledge of results. <span class="pg">p.100</span></div>
+      <div class="term"><b>Growth need strength</b>Craving for development (moderator). <span class="pg">p.101</span></div>
+      <div class="term"><b>Job enrichment / crafting</b>Redesigning work top-down / bottom-up. <span class="pg">p.101</span></div>
+      <div class="term"><b>Moods</b>Mild, lasting, unfocused feelings. <span class="pg">p.102</span></div>
+      <div class="term"><b>Flow</b>Total immersion, "in the zone." <span class="pg">p.105</span></div>
+      <div class="term"><b>Affective events theory</b>Events → emotions → behaviors. <span class="pg">p.106</span></div>
+      <div class="term"><b>Emotions</b>Short, intense, aimed at a cause. <span class="pg">p.106</span></div>
+      <div class="term"><b>Emotional labor / contagion</b>Managing / catching emotions. <span class="pg">p.107</span></div>
+      <div class="term"><b>Life satisfaction</b>Happiness with life overall. <span class="pg">p.109</span></div>
+      <div class="term"><b>Job Descriptive Index (JDI)</b>Widely-used facet survey. <span class="pg">p.112</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 54 · TAKEAWAYS ============ -->
+<section class="slide" data-sec="Reference" data-title="Takeaways">
+  <div class="eyebrow"><span class="kicker">Takeaways · 4.1 → 4.8</span></div>
+  <h1 class="title sm">The whole chapter in eight lines</h1>
+  <div class="rule"></div>
+  <div class="body-area">
+    <div class="term-grid" style="grid-template-columns:1fr 1fr;gap:11px 18px">
+      <div class="card tint"><div class="card-h">4.1</div><p>Satisfaction = a pleasurable emotional state — what you feel <b>and</b> think about your job.</p></div>
+      <div class="card tint"><div class="card-h">4.2</div><p>Value-percept theory: satisfaction depends on perceiving the job supplies what you value.</p></div>
+      <div class="card tint"><div class="card-h">4.3</div><p>Five facets: pay, promotion, supervision, coworkers, and the work itself.</p></div>
+      <div class="card tint"><div class="card-h">4.4</div><p>VISAF — variety, identity, significance, autonomy, feedback — makes the work itself satisfying.</p></div>
+      <div class="card tint"><div class="card-h">4.5</div><p>Daily events trigger emotions that give way to moods, moving satisfaction hour to hour.</p></div>
+      <div class="card tint"><div class="card-h">4.6</div><p>Moods are mild &amp; lasting; emotions are intense &amp; aimed — both come in positive and negative forms.</p></div>
+      <div class="card tint"><div class="card-h">4.7</div><p>Moderate link to performance, strong link to commitment, strong link to life satisfaction.</p></div>
+      <div class="card tint"><div class="card-h">4.8</div><p>Track it with anonymous attitude surveys like the JDI; facet scores point to fixes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 55 · CLOSE ============ -->
+<section class="slide" data-sec="Wrap-Up" data-title="Case Revisited &amp; Close">
+  <div class="eyebrow"><span class="kicker">Case Revisited</span></div>
+  <h1 class="title">So why <em>are</em> Activision Blizzard employees so satisfied?</h1>
+  <div class="rule"></div>
+  <div class="body-area cols c2">
+    <div class="stack">
+      <p class="lead">Now we can answer with theory:</p>
+      <ul class="blist">
+        <li><b>The "product":</b> the mission supplies deeply valued things — significance and meaningful work (value-percept + VISAF).</li>
+        <li><b>Beyond pay:</b> variety, autonomy, growth, and voice light up the core characteristics.</li>
+        <li><b>The catch:</b> work this engrossing invites flow — and 90-hour "crunch." Meaningful work can pull people to stay longer than they should.</li>
+      </ul>
+    </div>
+    <div class="card navy" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <div class="card-h" style="color:#9eccf0">Discussion questions</div>
+      <ul class="blist tight" style="color:#dbe8f7">
+        <li style="color:#eaf2fb">Is any one core characteristic more important than the others?</li>
+        <li style="color:#eaf2fb">Can you have <b style="color:#fff">too much</b> of a characteristic?</li>
+        <li style="color:#eaf2fb">Do gaming firms owe employees help managing hours — even mid-flow?</li>
+      </ul>
+      <p style="color:#9fb6d0;font-size:13.5px">Press <span class="kbd">O</span> to jump back to any slide or replay a tool.</p>
+    </div>
+  </div>
+</section>
+
+    </div><!-- /stage -->
+  </div><!-- /scaler -->
+</div><!-- /app -->
+
+<!-- ============ NAV BAR ============ -->
+<div class="navbar">
+  <div class="brand"><span class="bd">OB</span> Ch 4 · Job Satisfaction</div>
+  <div class="sec" id="nav-sec">Title</div>
+  <button class="nav-btn" id="nav-prev" title="Previous (←)">‹</button>
+  <span class="count"><span id="nav-cur">1</span> / <span id="nav-total">55</span></span>
+  <button class="nav-btn" id="nav-next" title="Next (→)">›</button>
+  <button class="nav-btn" id="nav-ov" title="Overview (O)">▦</button>
+</div>
+
+<!-- ============ OVERVIEW ============ -->
+<div class="overview" id="overview">
+  <h2>Jump to any slide &nbsp;<span style="font-size:14px;color:#8fa8c4;font-weight:600">(press O or Esc to close)</span></h2>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+<script>
+/* =================================================================
+   CORE — palette, math + canvas helpers
+   ================================================================= */
+var CAROLINA='#4B9CD3',CAR_DK='#2E7CB8',CAR_DKR='#226599',NAVY='#13294B',NAVY2='#1E3A5F',
+    POS='#3F9D6D',NEG='#DD6553',AMBER='#E3A13F',INK='#16283D',INKSOFT='#4C607A',INKF='#7C8EA3',
+    LINE='#D6E3EE',SKY1='#EAF4FB',SKY2='#D6E9F7',SKY3='#BEDCF1';
+
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function lerp(a,b,t){return a+(b-a)*t;}
+function h2n(h){h=h.replace('#','');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+function n2h(a){return '#'+a.map(function(x){x=Math.round(clamp(x,0,255));return (x<16?'0':'')+x.toString(16);}).join('');}
+function mix(c1,c2,t){var a=h2n(c1),b=h2n(c2);return n2h([lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]);}
+/* satisfaction gauge color: 0=red -> .5 amber -> 1 green */
+function gauge(t){t=clamp(t,0,1);return t<0.5?mix(NEG,AMBER,t/0.5):mix(AMBER,POS,(t-0.5)/0.5);}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function mkCanvas(id){var c=document.getElementById(id);if(!c)return null;var w=+c.getAttribute('width'),h=+c.getAttribute('height');var dpr=Math.min(window.devicePixelRatio||1,2);c.width=w*dpr;c.height=h*dpr;var ctx=c.getContext('2d');ctx.scale(dpr,dpr);c.__w=w;c.__h=h;return {c:c,ctx:ctx,w:w,h:h};}
+function ptLogic(c,ev){var r=c.getBoundingClientRect();var cx=(ev.touches?ev.touches[0].clientX:ev.clientX),cy=(ev.touches?ev.touches[0].clientY:ev.clientY);return {x:(cx-r.left)/r.width*c.__w,y:(cy-r.top)/r.height*c.__h};}
+function setFill(inp){var min=+inp.min,max=+inp.max,v=+inp.value;var p=(v-min)/(max-min)*100;inp.style.setProperty('--fill',p+'%');}
+function on(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('input',fn);}
+
+/* =================================================================
+   DECK NAVIGATION + SCALING + OVERVIEW + LAZY TOOL REGISTRY
+   ================================================================= */
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var scaler=document.getElementById('scaler');
+var curIdx=0, inited={};
+var initTool={}; /* filled below (hoisted fns) */
+
+function fit(){var pad=26;var s=Math.min((window.innerWidth-pad)/1320,(window.innerHeight-52-pad)/742);scaler.style.transform='scale('+s+')';}
+window.addEventListener('resize',fit);
+
+function activate(n){
+  n=clamp(n,0,slides.length-1);
+  var prev=slides[curIdx];
+  if(prev&&prev.__onhide){try{prev.__onhide();}catch(e){}}
+  slides.forEach(function(s){s.classList.remove('active');});
+  var s=slides[n];s.classList.add('active');
+  curIdx=n;
+  var tool=s.getAttribute('data-tool');
+  if(tool&&!inited[tool]){if(initTool[tool]){try{initTool[tool]();}catch(e){console.error('tool '+tool,e);}}inited[tool]=true;}
+  if(s.__onshow){try{s.__onshow();}catch(e){}}
+  document.getElementById('nav-sec').textContent=s.getAttribute('data-sec')+' — '+s.getAttribute('data-title');
+  document.getElementById('nav-cur').textContent=n+1;
+  document.getElementById('progress').style.width=((n)/(slides.length-1)*100)+'%';
+  document.getElementById('nav-prev').disabled=(n===0);
+  document.getElementById('nav-next').disabled=(n===slides.length-1);
+}
+function next(){activate(curIdx+1);} function prev(){activate(curIdx-1);}
+
+document.getElementById('nav-next').addEventListener('click',next);
+document.getElementById('nav-prev').addEventListener('click',prev);
+document.getElementById('nav-total').textContent=slides.length;
+
+/* overview grid */
+var ovGrid=document.getElementById('ov-grid'),ov=document.getElementById('overview');
+slides.forEach(function(s,i){
+  var d=document.createElement('div');d.className='ov-item'+(s.getAttribute('data-tool')?' tool':'');
+  var tg=s.getAttribute('data-tool')?'<div class="tg">Live Tool</div>':'';
+  d.innerHTML='<div class="n">'+(i+1)+'</div><div class="t">'+s.getAttribute('data-title')+'</div>'+tg;
+  d.addEventListener('click',function(){activate(i);ov.classList.remove('show');});
+  ovGrid.appendChild(d);
+});
+function toggleOv(){ov.classList.toggle('show');}
+document.getElementById('nav-ov').addEventListener('click',toggleOv);
+
+/* keyboard */
+document.addEventListener('keydown',function(e){
+  var t=e.target.tagName;
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&t==='INPUT')return; /* let sliders adjust */
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&t!=='BUTTON')){e.preventDefault();next();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+  else if(e.key==='Home'){activate(0);} else if(e.key==='End'){activate(slides.length-1);}
+  else if(e.key==='o'||e.key==='O'){toggleOv();}
+  else if(e.key==='Escape'){ov.classList.remove('show');}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();}
+});
+/* update range fills globally */
+document.addEventListener('input',function(e){if(e.target.type==='range')setFill(e.target);});
+
+/* =================================================================
+   TOOL 1 — VALUE-PERCEPT CALCULATOR
+   ================================================================= */
+function initValuePercept(){
+  var C=mkCanvas('cv-vp');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  function draw(){
+    var want=+document.getElementById('vp-want').value,
+        have=+document.getElementById('vp-have').value,
+        imp=+document.getElementById('vp-imp').value;
+    document.getElementById('vp-want-v').textContent=want;
+    document.getElementById('vp-have-v').textContent=have;
+    document.getElementById('vp-imp-v').textContent=imp;
+    var gap=Math.max(0,want-have);
+    var diss=gap*imp; /* 0..100 */
+    var t=1-diss/100; /* 1=good */
+    document.getElementById('vp-out').textContent=Math.round(diss);
+    var out=document.getElementById('vp-out');out.style.color=diss<25?'#7fe3ac':diss<55?'#ffd27f':'#ff9d8c';
+    var msg=document.getElementById('vp-msg');
+    if(have>=want) msg.textContent='You have as much as you want — no dissatisfaction, whatever the importance.';
+    else if(imp<=2) msg.textContent='A gap exists, but this value barely matters to you — so dissatisfaction stays low.';
+    else if(diss>=55) msg.textContent='Large gap on a value you care about → strong dissatisfaction.';
+    else msg.textContent='Moderate gap or moderate importance → some, but manageable, dissatisfaction.';
+    ctx.clearRect(0,0,W,H);
+    /* --- left: want vs have bars --- */
+    var bx=70,bw=90,base=380,top=70,scale=(base-top)/10;
+    ctx.fillStyle=INKF;ctx.font='600 14px sans-serif';ctx.textAlign='center';
+    /* axis ticks */
+    ctx.strokeStyle=LINE;ctx.lineWidth=1;
+    for(var i=0;i<=10;i+=2){var yy=base-i*scale;ctx.beginPath();ctx.moveTo(50,yy);ctx.lineTo(310,yy);ctx.stroke();ctx.fillStyle=INKF;ctx.textAlign='right';ctx.fillText(i,45,yy+4);}
+    /* want bar */
+    var wy=base-want*scale;
+    ctx.fillStyle=SKY2;rr(ctx,bx,wy,bw,base-wy,8);ctx.fill();
+    ctx.fillStyle=CAR_DK;ctx.font='800 26px sans-serif';ctx.textAlign='center';ctx.fillText(want,bx+bw/2,wy-12);
+    ctx.fillStyle=NAVY;ctx.font='700 15px sans-serif';ctx.fillText('WANT',bx+bw/2,base+26);
+    /* have bar */
+    var hx=bx+bw+40,hy=base-have*scale;
+    ctx.fillStyle=mix(NEG,POS,have/10);rr(ctx,hx,hy,bw,base-hy,8);ctx.fill();
+    ctx.fillStyle=NAVY;ctx.font='800 26px sans-serif';ctx.fillText(have,hx+bw/2,hy-12);
+    ctx.font='700 15px sans-serif';ctx.fillText('HAVE',hx+bw/2,base+26);
+    /* gap bracket */
+    if(gap>0){ctx.strokeStyle=NEG;ctx.lineWidth=2;ctx.setLineDash([5,4]);
+      ctx.beginPath();ctx.moveTo(hx+bw+8,hy);ctx.lineTo(hx+bw+26,hy);ctx.lineTo(hx+bw+26,wy);ctx.lineTo(hx+bw+8,wy);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=NEG;ctx.font='800 14px sans-serif';ctx.textAlign='left';ctx.fillText('gap '+gap,hx+bw+32,(hy+wy)/2+4);}
+    ctx.fillStyle=INK;ctx.font='700 15px sans-serif';ctx.textAlign='center';ctx.fillText('The "want vs. have" gap',180,base+52);
+    /* --- right: multiply by importance --> dissatisfaction meter --- */
+    var mx=400;
+    ctx.fillStyle=NAVY;ctx.font='800 18px sans-serif';ctx.textAlign='left';
+    ctx.fillText('gap '+gap+'  ×  importance '+imp,mx,90);
+    ctx.fillStyle=CAR_DKR;ctx.font='800 40px sans-serif';ctx.fillText('= '+Math.round(diss),mx,140);
+    ctx.fillStyle=INKSOFT;ctx.font='600 14px sans-serif';ctx.fillText('Dissatisfaction score (0–100)',mx,166);
+    /* meter */
+    var my=210,mw=300,mh=34;
+    ctx.fillStyle=SKY1;rr(ctx,mx,my,mw,mh,10);ctx.fill();
+    ctx.fillStyle=mix(POS,NEG,diss/100);rr(ctx,mx,my,mw*diss/100,mh,10);ctx.fill();
+    ctx.strokeStyle=LINE;ctx.lineWidth=1;rr(ctx,mx,my,mw,mh,10);ctx.stroke();
+    ctx.fillStyle=NAVY;ctx.font='700 12px sans-serif';ctx.textAlign='left';ctx.fillText('satisfied',mx,my+mh+18);ctx.textAlign='right';ctx.fillText('very dissatisfied',mx+mw,my+mh+18);
+    /* importance dial hint */
+    ctx.textAlign='left';ctx.fillStyle=INK;ctx.font='600 14.5px sans-serif';
+    ctx.fillText('Importance is the multiplier —',mx,300);
+    ctx.fillText('it magnifies gaps you care about',mx,322);
+    ctx.fillText('and shrinks gaps you don\u2019t.',mx,344);
+    /* importance strength blocks */
+    for(var k=0;k<10;k++){ctx.fillStyle=k<imp?CAROLINA:SKY2;rr(ctx,mx+k*29,362,22,16,4);ctx.fill();}
+    ctx.fillStyle=INKF;ctx.font='700 12px sans-serif';ctx.fillText('importance = '+imp+' / 10',mx,398);
+  }
+  ['vp-want','vp-have','vp-imp'].forEach(function(id){on(id,draw);setFill(document.getElementById(id));});
+  document.getElementById('vp-p1').addEventListener('click',function(){document.getElementById('vp-imp').value=10;setFill(document.getElementById('vp-imp'));draw();});
+  document.getElementById('vp-p2').addEventListener('click',function(){document.getElementById('vp-imp').value=1;setFill(document.getElementById('vp-imp'));draw();});
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['1']=initValuePercept;
+
+/* =================================================================
+   TOOL 2 — OVERALL SATISFACTION BUILDER
+   ================================================================= */
+function initOverallSat(){
+  var C=mkCanvas('cv-os');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var facets=[
+    {id:'os-pay',name:'Pay',w:0.21},
+    {id:'os-promo',name:'Promotion',w:0.39},
+    {id:'os-sup',name:'Supervision',w:0.52},
+    {id:'os-cow',name:'Coworkers',w:0.51},
+    {id:'os-work',name:'Work itself',w:0.70}
+  ];
+  var sumW=facets.reduce(function(a,f){return a+f.w;},0);
+  function draw(){
+    var overall=0;
+    facets.forEach(function(f){var v=+document.getElementById(f.id).value;f.v=v;document.getElementById(f.id+'-v').textContent=v;overall+=v*f.w;});
+    overall=overall/sumW;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=NAVY;ctx.font='800 18px sans-serif';ctx.textAlign='left';
+    ctx.fillText('Each facet, scaled by how strongly it predicts satisfaction',40,40);
+    var x0=190,bw=470,y=76,rowH=52;
+    facets.forEach(function(f,i){
+      var yy=y+i*rowH;
+      ctx.fillStyle=NAVY;ctx.font='700 15px sans-serif';ctx.textAlign='right';ctx.fillText(f.name,x0-14,yy+18);
+      ctx.fillStyle=SKY1;rr(ctx,x0,yy,bw,26,7);ctx.fill();
+      var col=f.w>=0.5?POS:f.w>=0.35?AMBER:NEG;
+      ctx.fillStyle=col;rr(ctx,x0,yy,bw*f.v/100,26,7);ctx.fill();
+      ctx.fillStyle=NAVY;ctx.font='800 14px sans-serif';ctx.textAlign='left';ctx.fillText(f.v,x0+bw+10,yy+18);
+      ctx.fillStyle=INKF;ctx.font='700 11.5px sans-serif';ctx.fillText('w='+f.w.toFixed(2),x0+bw+42,yy+18);
+    });
+    /* overall gauge */
+    var gy=y+facets.length*rowH+22;
+    ctx.strokeStyle=LINE;ctx.beginPath();ctx.moveTo(40,gy-8);ctx.lineTo(W-40,gy-8);ctx.stroke();
+    ctx.fillStyle=NAVY;ctx.font='800 17px sans-serif';ctx.textAlign='left';ctx.fillText('OVERALL job satisfaction',x0-140,gy+22);
+    ctx.fillStyle=SKY1;rr(ctx,x0,gy+4,bw,30,8);ctx.fill();
+    ctx.fillStyle=gauge(overall/100);rr(ctx,x0,gy+4,bw*overall/100,30,8);ctx.fill();
+    ctx.strokeStyle=CAR_DK;ctx.lineWidth=1.5;rr(ctx,x0,gy+4,bw,30,8);ctx.stroke();
+    ctx.fillStyle=NAVY;ctx.font='800 24px sans-serif';ctx.textAlign='left';ctx.fillText(Math.round(overall),x0+bw+12,gy+26);
+    /* note */
+    ctx.fillStyle=INKSOFT;ctx.font='600 13.5px sans-serif';ctx.textAlign='left';
+    ctx.fillText('Push "Work itself" alone up and down — overall moves most. Push "Pay" — it barely budges.',40,gy+66);
+  }
+  facets.forEach(function(f){on(f.id,draw);setFill(document.getElementById(f.id));});
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['2']=initOverallSat;
+
+/* =================================================================
+   TOOL 3 — JOB CHARACTERISTICS DIAGRAM
+   ================================================================= */
+function initJCT(){
+  var C=mkCanvas('cv-jct');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  function node(x,y,w,h,label,val,accent){
+    var t=clamp(val/10,0,1);
+    ctx.fillStyle=mix('#F1F7FC',accent,0.15+0.85*t);
+    rr(ctx,x,y,w,h,10);ctx.fill();
+    ctx.strokeStyle=mix(LINE,accent,t);ctx.lineWidth=2;rr(ctx,x,y,w,h,10);ctx.stroke();
+    ctx.fillStyle=t>0.55?'#fff':NAVY;ctx.font='800 13px sans-serif';ctx.textAlign='center';
+    var lines=label.split('\n');lines.forEach(function(l,i){ctx.fillText(l,x+w/2,y+h/2-((lines.length-1)*8)+i*16+4);});
+  }
+  function arrow(x1,y1,x2,y2,lit){ctx.strokeStyle=lit?CAR_DK:'#CBD9E6';ctx.lineWidth=lit?2.4:1.6;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    var a=Math.atan2(y2-y1,x2-x1);ctx.fillStyle=lit?CAR_DK:'#CBD9E6';ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-9*Math.cos(a-0.4),y2-9*Math.sin(a-0.4));ctx.lineTo(x2-9*Math.cos(a+0.4),y2-9*Math.sin(a+0.4));ctx.closePath();ctx.fill();}
+  function draw(){
+    var v=+document.getElementById('jc-v').value,i=+document.getElementById('jc-i').value,s=+document.getElementById('jc-s').value,
+        a=+document.getElementById('jc-a').value,f=+document.getElementById('jc-f').value,g=+document.getElementById('jc-g').value;
+    ['jc-v','jc-i','jc-s','jc-a','jc-f'].forEach(function(id){document.getElementById(id+'-v').textContent=document.getElementById(id).value;});
+    document.getElementById('jc-g-v').textContent=g<=3?'Low':g<=6?'Med':'High';
+    var meaning=(v+i+s)/3, respons=a, knowl=f;
+    var p0=((v+i+s)/3)*a*f/1000; /* 0..1 */
+    var gm=0.55+0.45*(g/10);
+    var sat=clamp(p0*gm*100,0,100);
+    ctx.clearRect(0,0,W,H);
+    /* left characteristics */
+    var lx=20,lw=110,ch=44,gap=8,y0=40;
+    var chars=[['V · Variety',v],['I · Identity',i],['S · Signif.',s],['A · Autonomy',a],['F · Feedback',f]];
+    var cy=[];
+    chars.forEach(function(c,k){var yy=y0+k*(ch+gap);cy.push(yy+ch/2);node(lx,yy,lw,ch,c[0],c[1],CAROLINA);});
+    /* middle states */
+    var sx=300,sw=150,sh=64;
+    var sy=[60,200,300];
+    node(sx,sy[0],sw,sh,'Meaningfulness\nof Work',meaning,POS);
+    node(sx,sy[1],sw,sh,'Responsibility\nfor Outcomes',respons,POS);
+    node(sx,sy[2],sw,sh,'Knowledge\nof Results',knowl,POS);
+    /* right satisfaction */
+    var fx=560,fw=180,fh=100,fy=150;
+    node(fx,fy,fw,fh,'Satisfaction\nwith the\nWork Itself',sat/10,CAR_DK);
+    ctx.fillStyle=NAVY;ctx.font='800 30px sans-serif';ctx.textAlign='center';ctx.fillText(Math.round(sat),fx+fw/2,fy+fh+34);
+    ctx.fillStyle=INKF;ctx.font='700 12px sans-serif';ctx.fillText('potential (0–100)',fx+fw/2,fy+fh+52);
+    /* arrows VIS->meaning, A->respons, F->knowl */
+    arrow(lx+lw,cy[0],sx,sy[0]+sh*0.4,v>3);arrow(lx+lw,cy[1],sx,sy[0]+sh*0.55,i>3);arrow(lx+lw,cy[2],sx,sy[0]+sh*0.7,s>3);
+    arrow(lx+lw,cy[3],sx,sy[1]+sh/2,a>3);
+    arrow(lx+lw,cy[4],sx,sy[2]+sh/2,f>3);
+    /* states -> satisfaction */
+    arrow(sx+sw,sy[0]+sh/2,fx,fy+fh*0.3,meaning>3);
+    arrow(sx+sw,sy[1]+sh/2,fx,fy+fh*0.5,respons>3);
+    arrow(sx+sw,sy[2]+sh/2,fx,fy+fh*0.72,knowl>3);
+    /* growth moderator box */
+    ctx.fillStyle=g>5?mix('#FBF0DC',AMBER,0.35):'#FBF0DC';rr(ctx,sx+10,395,sw-20,40,9);ctx.fill();
+    ctx.strokeStyle=AMBER;ctx.lineWidth=1.5;rr(ctx,sx+10,395,sw-20,40,9);ctx.stroke();
+    ctx.fillStyle='#9a6b18';ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText('Growth Need Strength',sx+sw/2,412);
+    ctx.fillText('('+(g<=3?'Low':g<=6?'Medium':'High')+') — the moderator',sx+sw/2,428);
+    ctx.strokeStyle=AMBER;ctx.setLineDash([4,3]);ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(sx+sw/2,395);ctx.lineTo(fx+fw/2,fy+fh);ctx.stroke();ctx.setLineDash([]);
+    /* header */
+    ctx.fillStyle=NAVY;ctx.font='800 15px sans-serif';ctx.textAlign='left';ctx.fillText('Five characteristics → three states → satisfaction',20,20);
+  }
+  ['jc-v','jc-i','jc-s','jc-a','jc-f','jc-g'].forEach(function(id){on(id,draw);setFill(document.getElementById(id));});
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['3']=initJCT;
+</script>
+<script>
+/* =================================================================
+   TOOL 4 — SATISFACTION POTENTIAL SCORE (SPS)
+   ================================================================= */
+function initSPS(){
+  var C=mkCanvas('cv-sps');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var ids=['sp-v1','sp-v2','sp-i1','sp-i2','sp-s1','sp-s2','sp-a1','sp-a2','sp-f1','sp-f2'];
+  function box(x,y,w,label,val,sub){
+    ctx.fillStyle=SKY1;rr(ctx,x,y,w,74,10);ctx.fill();ctx.strokeStyle=SKY3;ctx.lineWidth=1.5;rr(ctx,x,y,w,74,10);ctx.stroke();
+    ctx.fillStyle=CAR_DKR;ctx.font='700 12px sans-serif';ctx.textAlign='center';ctx.fillText(label,x+w/2,y+20);
+    ctx.fillStyle=NAVY;ctx.font='800 30px sans-serif';ctx.fillText(val.toFixed(2),x+w/2,y+52);
+    ctx.fillStyle=INKF;ctx.font='600 10.5px sans-serif';ctx.fillText(sub,x+w/2,y+68);
+  }
+  function draw(){
+    var val={};ids.forEach(function(id){var v=+document.getElementById(id).value;val[id]=v;document.getElementById(id+'-v').textContent=v;});
+    var meaning=(val['sp-v1']+val['sp-v2']+val['sp-i1']+val['sp-i2']+val['sp-s1']+val['sp-s2'])/6;
+    var auton=(val['sp-a1']+val['sp-a2'])/2;
+    var fb=(val['sp-f1']+val['sp-f2'])/2;
+    var sps=meaning*auton*fb; /* max 343 */
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=NAVY;ctx.font='800 16px sans-serif';ctx.textAlign='left';ctx.fillText('The official SPS formula, computed live',40,34);
+    var y=58;
+    box(40,y,175,'(V+I+S avg)',meaning,'meaningfulness');
+    ctx.fillStyle=INKSOFT;ctx.font='800 26px sans-serif';ctx.textAlign='center';ctx.fillText('\u00D7',245,y+50);
+    box(270,y,150,'(A avg)',auton,'autonomy');
+    ctx.fillText('\u00D7',445,y+50);
+    box(470,y,150,'(F avg)',fb,'feedback');
+    /* result */
+    ctx.fillStyle=NAVY;ctx.font='800 18px sans-serif';ctx.textAlign='left';ctx.fillText('Satisfaction Potential Score =',40,208);
+    var good=sps>=150;
+    ctx.fillStyle=good?POS:sps>=100?AMBER:NEG;ctx.font='800 60px sans-serif';ctx.fillText(Math.round(sps),330,222);
+    ctx.fillStyle=INKF;ctx.font='700 14px sans-serif';ctx.fillText('/ 343 max',330+(''+Math.round(sps)).length*38+8,222);
+    /* gauge 0..343 */
+    var gx=40,gw=W-80,gy=250,gh=30;
+    ctx.fillStyle=SKY1;rr(ctx,gx,gy,gw,gh,9);ctx.fill();
+    ctx.fillStyle=good?POS:sps>=100?AMBER:NEG;rr(ctx,gx,gy,gw*clamp(sps/343,0,1),gh,9);ctx.fill();
+    ctx.strokeStyle=LINE;ctx.lineWidth=1;rr(ctx,gx,gy,gw,gh,9);ctx.stroke();
+    /* 150 threshold */
+    var tx=gx+gw*150/343;
+    ctx.strokeStyle=NAVY;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(tx,gy-8);ctx.lineTo(tx,gy+gh+8);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=NAVY;ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText('150 threshold',tx,gy-14);
+    ctx.textAlign='left';ctx.fillStyle=INKF;ctx.fillText('0',gx,gy+gh+18);ctx.textAlign='right';ctx.fillText('343',gx+gw,gy+gh+18);
+    /* verdict */
+    var vy=320;
+    ctx.textAlign='left';
+    if(good){ctx.fillStyle=mix('#fff',POS,0.9);rr(ctx,40,vy,gw,64,10);ctx.fill();ctx.fillStyle=POS;ctx.strokeStyle=POS;rr(ctx,40,vy,gw,64,10);ctx.stroke();
+      ctx.fillStyle='#2b7a52';ctx.font='800 17px sans-serif';ctx.fillText('\u2713 Score 150+ \u2014 these work tasks tend to be satisfying and enjoyable.',60,vy+27);
+      ctx.font='600 14px sans-serif';ctx.fillText('The variety, meaning, freedom, and feedback add up to genuinely engaging work.',60,vy+48);}
+    else{ctx.fillStyle=mix('#fff',NEG,0.9);rr(ctx,40,vy,gw,64,10);ctx.fill();ctx.strokeStyle=NEG;rr(ctx,40,vy,gw,64,10);ctx.stroke();
+      ctx.fillStyle='#b8442f';ctx.font='800 17px sans-serif';ctx.fillText('Below 150 \u2014 consider "crafting" the job.',60,vy+27);
+      ctx.font='600 14px sans-serif';ctx.fillText('Take on more challenging tasks, or re-envision how the work fits the mission.',60,vy+48);}
+    ctx.fillStyle=INKF;ctx.font='600 12.5px sans-serif';ctx.textAlign='center';
+    ctx.fillText('Because the three parts multiply, one very low term (e.g. no feedback) drags the whole score down.',W/2,412);
+  }
+  ids.forEach(function(id){on(id,draw);setFill(document.getElementById(id));});
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['4']=initSPS;
+
+/* =================================================================
+   TOOL 5 — WORKDAY SATISFACTION SIMULATOR (animated)
+   ================================================================= */
+function initDay(){
+  var C=mkCanvas('cv-day');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var KF=[
+    {t:9.0,y:38,l:'Answering e-mails \u2014 happy, cheerful mood'},
+    {t:9.5,y:32,l:''},
+    {t:9.8,y:-52,l:'Annoying e-mail from the boss \u2014 anger'},
+    {t:10.3,y:-30,l:'Funny conversation with a friend \u2014 joy'},
+    {t:10.7,y:-34,l:'Informal meeting on a long project \u2014 grouchy'},
+    {t:12.0,y:28,l:'Lunch out with three friends \u2014 relief'},
+    {t:12.9,y:-8,l:'Left lunch to return to work \u2014 anxiety'},
+    {t:13.6,y:6,l:'Prep & research for a new project'},
+    {t:14.6,y:52,l:'Realizes the new project is interesting \u2014 enthusiasm'},
+    {t:15.6,y:82,l:'Brainstorming session \u2014 FLOW, the day\u2019s peak'},
+    {t:16.6,y:78,l:''},
+    {t:17.0,y:-42,l:'Phone call: paperwork overdue \u2014 anger & disgust'}
+  ];
+  var P=0,playing=false,raf=null,last=0,DUR=10500;
+  var mx0=70,mx1=W-30,base=H-70,top=50,mid=(top+base)/2;
+  function tx(t){return mx0+(t-9)/8*(mx1-mx0);}
+  function ty(y){return mid-(y/100)*(base-top)/2;}
+  function interp(t){t=clamp(t,9,17);for(var i=0;i<KF.length-1;i++){if(t>=KF[i].t&&t<=KF[i+1].t){var u=(t-KF[i].t)/(KF[i+1].t-KF[i].t);u=u*u*(3-2*u);return KF[i].y+(KF[i+1].y-KF[i].y)*u;}}return KF[KF.length-1].y;}
+  function fmt(t){var hh=Math.floor(t),mm=Math.round((t-hh)*60);if(mm===60){hh++;mm=0;}var ap=hh>=12?'PM':'AM';var h12=hh>12?hh-12:hh;return h12+':'+(mm<10?'0':'')+mm+' '+ap;}
+  function curLabel(t){var lab='';for(var i=0;i<KF.length;i++){if(KF[i].t<=t+0.001&&KF[i].l)lab=KF[i].l;}return lab;}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    /* y zones */
+    ctx.fillStyle=mix('#fff',POS,0.06);ctx.fillRect(mx0,top,mx1-mx0,mid-top);
+    ctx.fillStyle=mix('#fff',NEG,0.06);ctx.fillRect(mx0,mid,mx1-mx0,base-mid);
+    /* grid + labels */
+    ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    [{y:82,t:'Satisfied'},{y:0,t:'Neutral'},{y:-82,t:'Dissatisfied'}].forEach(function(g){var yy=ty(g.y);ctx.beginPath();ctx.moveTo(mx0,yy);ctx.lineTo(mx1,yy);ctx.stroke();ctx.fillStyle=INKF;ctx.font='700 11px sans-serif';ctx.textAlign='right';ctx.fillText(g.t,mx0-6,yy+4);});
+    ctx.setLineDash([]);
+    /* x axis times */
+    ctx.textAlign='center';ctx.fillStyle=INKF;ctx.font='700 11px sans-serif';
+    for(var hh=9;hh<=17;hh++){var xx=tx(hh);ctx.beginPath();ctx.moveTo(xx,base);ctx.lineTo(xx,base+5);ctx.strokeStyle=LINE;ctx.stroke();ctx.fillText(fmt(hh).replace(':00',''),xx,base+20);}
+    /* faint full curve */
+    ctx.strokeStyle='#D3E2F0';ctx.lineWidth=2;ctx.beginPath();
+    for(var s=9;s<=17.001;s+=0.05){var xx=tx(s),yy=ty(interp(s));if(s===9)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();
+    /* revealed bold curve */
+    var tNow=9+P*8;
+    ctx.strokeStyle=CAR_DK;ctx.lineWidth=3.4;ctx.lineJoin='round';ctx.beginPath();
+    for(var s2=9;s2<=tNow;s2+=0.05){var xx=tx(s2),yy=ty(interp(s2));if(s2===9)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();
+    /* event dots passed */
+    KF.forEach(function(k){if(k.l&&k.t<=tNow+0.01){var xx=tx(k.t),yy=ty(k.y);ctx.fillStyle=k.y>=0?POS:NEG;ctx.beginPath();ctx.arc(xx,yy,4,0,7);ctx.fill();}});
+    /* moving head */
+    var hx=tx(tNow),hy=ty(interp(tNow));
+    ctx.fillStyle='#fff';ctx.strokeStyle=CAR_DK;ctx.lineWidth=3;ctx.beginPath();ctx.arc(hx,hy,7,0,7);ctx.fill();ctx.stroke();
+    /* readouts */
+    var yNow=interp(tNow);
+    document.getElementById('day-clock').textContent=fmt(tNow);
+    var lvl=document.getElementById('day-level');
+    if(yNow>25){lvl.textContent='Satisfied \u2191';lvl.style.color='#7fe3ac';}
+    else if(yNow<-25){lvl.textContent='Dissatisfied \u2193';lvl.style.color='#ff9d8c';}
+    else{lvl.textContent='Neutral';lvl.style.color='#9eccf0';}
+    document.getElementById('day-event').textContent=curLabel(tNow)||'The day begins \u2014 relatively satisfied.';
+  }
+  function tick(ts){if(!playing)return;if(!last)last=ts;var dt=ts-last;last=ts;P+=dt/DUR;if(P>=1){P=1;playing=false;document.getElementById('day-play').textContent='\u21BB Replay the day';draw();return;}draw();raf=requestAnimationFrame(tick);}
+  function play(){if(playing){playing=false;document.getElementById('day-play').textContent='\u25B6 Resume';if(raf)cancelAnimationFrame(raf);return;}if(P>=1)P=0;playing=true;last=0;document.getElementById('day-play').textContent='\u2758\u2758 Pause';raf=requestAnimationFrame(tick);}
+  function reset(){playing=false;if(raf)cancelAnimationFrame(raf);P=0;document.getElementById('day-play').textContent='\u25B6 Play the day';draw();}
+  document.getElementById('day-play').addEventListener('click',play);
+  document.getElementById('day-reset').addEventListener('click',reset);
+  slides[curIdx].__onhide=function(){playing=false;if(raf)cancelAnimationFrame(raf);};
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['5']=initDay;
+
+/* =================================================================
+   TOOL 6 — MOOD CIRCUMPLEX (drag)
+   ================================================================= */
+function initMood(){
+  var C=mkCanvas('cv-mood');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var cx=W/2,cy=H/2-6,R=182;
+  var moods=[
+    {a:0,n:'Happy / Cheerful',d:'Pleasant, moderate energy \u2014 a plain good mood.',cat:'p'},
+    {a:45,n:'Enthusiastic / Excited',d:'High activation + pleasant = the most intense positive mood.',cat:'p'},
+    {a:90,n:'Surprised / Aroused',d:'High activation, but neither pleasant nor unpleasant.',cat:'n'},
+    {a:135,n:'Hostile / Nervous',d:'High activation + unpleasant = the most intense negative mood.',cat:'u'},
+    {a:180,n:'Grouchy / Sad / Blue',d:'Unpleasant, moderate energy \u2014 a plain bad mood.',cat:'u'},
+    {a:225,n:'Bored / Sluggish',d:'Unpleasant and low energy \u2014 drowsy and flat.',cat:'u'},
+    {a:270,n:'Quiet / Still / Inactive',d:'Very low activation, neither pleasant nor unpleasant.',cat:'n'},
+    {a:315,n:'Serene / Calm / Content',d:'Pleasant but low activation \u2014 relaxed and settled.',cat:'p'}
+  ];
+  function tint(cat){return cat==='p'?mix('#fff',POS,0.15):cat==='u'?mix('#fff',NEG,0.15):'#EEF1F5';}
+  var mx=6,my=6,drag=false;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    /* wedges */
+    moods.forEach(function(m){var a0=(-m.a-22.5)*Math.PI/180,a1=(-m.a+22.5)*Math.PI/180;
+      ctx.fillStyle=tint(m.cat);ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a0,a1);ctx.closePath();ctx.fill();});
+    /* rings */
+    ctx.strokeStyle=LINE;ctx.lineWidth=1;[R,R*0.66,R*0.33].forEach(function(rr2){ctx.beginPath();ctx.arc(cx,cy,rr2,0,7);ctx.stroke();});
+    /* axes */
+    ctx.strokeStyle='#C4D3E2';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.stroke();
+    /* axis labels */
+    ctx.fillStyle=NAVY;ctx.font='800 12px sans-serif';ctx.textAlign='center';
+    ctx.fillText('ACTIVATED',cx,cy-R-10);ctx.fillText('DEACTIVATED',cx,cy+R+20);
+    ctx.save();ctx.textAlign='center';ctx.fillText('PLEASANT',cx+R+2,cy-8);ctx.fillText('UNPLEASANT',cx-R-2,cy-8);ctx.restore();
+    /* mood labels */
+    moods.forEach(function(m){var rad=m.a*Math.PI/180;var lr=R*0.74;var lx=cx+Math.cos(rad)*lr,ly=cy-Math.sin(rad)*lr;
+      ctx.fillStyle=m.cat==='p'?'#2b7a52':m.cat==='u'?'#b8442f':'#5a6b7d';ctx.font='700 11.5px sans-serif';ctx.textAlign='center';
+      var parts=m.n.split(' / ');parts.forEach(function(p,i){ctx.fillText(p,lx,ly-((parts.length-1)*7)+i*13);});});
+    /* current dot */
+    var dx=cx+(mx/10)*R,dy=cy-(my/10)*R;
+    ctx.strokeStyle=CAR_DK;ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(dx,dy);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=CAROLINA;ctx.beginPath();ctx.arc(dx,dy,11,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+    /* classify */
+    var r=Math.sqrt(mx*mx+my*my),name,desc;
+    if(r<1.6){name='Neutral / balanced';desc='Right in the middle \u2014 no strong mood in any direction.';}
+    else{var ang=Math.atan2(my,mx)*180/Math.PI;if(ang<0)ang+=360;var idx=Math.round(ang/45)%8;name=moods[idx].n;desc=moods[idx].d;}
+    document.getElementById('md-name').textContent=name;
+    document.getElementById('md-desc').textContent=desc;
+    document.getElementById('md-x-v').textContent=(mx>=0?'+':'')+mx.toFixed(0);
+    document.getElementById('md-y-v').textContent=(my>=0?'+':'')+my.toFixed(0);
+    document.getElementById('md-x').value=mx;document.getElementById('md-y').value=my;setFill(document.getElementById('md-x'));setFill(document.getElementById('md-y'));
+  }
+  function setFromPt(p){var dx=(p.x-cx)/R*10,dy=-(p.y-cy)/R*10;var r=Math.sqrt(dx*dx+dy*dy);if(r>10){dx=dx/r*10;dy=dy/r*10;}mx=clamp(dx,-10,10);my=clamp(dy,-10,10);draw();}
+  var cv=C.c;
+  cv.addEventListener('mousedown',function(e){drag=true;setFromPt(ptLogic(cv,e));});
+  window.addEventListener('mousemove',function(e){if(drag)setFromPt(ptLogic(cv,e));});
+  window.addEventListener('mouseup',function(){drag=false;});
+  cv.addEventListener('touchstart',function(e){drag=true;setFromPt(ptLogic(cv,e));e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',function(e){if(drag){setFromPt(ptLogic(cv,e));e.preventDefault();}},{passive:false});
+  cv.addEventListener('touchend',function(){drag=false;});
+  on('md-x',function(){mx=+document.getElementById('md-x').value;draw();});
+  on('md-y',function(){my=+document.getElementById('md-y').value;draw();});
+  setFill(document.getElementById('md-x'));setFill(document.getElementById('md-y'));
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['6']=initMood;
+
+/* =================================================================
+   TOOL 7 — FLOW ZONE FINDER
+   ================================================================= */
+function initFlow(){
+  var C=mkCanvas('cv-flow');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var x0=78,baseY=H-64,pw=W-x0-40,ph=baseY-46;
+  function px(s){return x0+s/10*pw;} function py(c){return baseY-c/10*ph;}
+  function draw(){
+    var c=+document.getElementById('fl-c').value,s=+document.getElementById('fl-s').value;
+    document.getElementById('fl-c-v').textContent=c;document.getElementById('fl-s-v').textContent=s;
+    ctx.clearRect(0,0,W,H);
+    var midx=px(5),midy=py(5),tp=py(10),rt=px(10);
+    /* quadrant tints */
+    ctx.fillStyle=mix('#fff',POS,0.16);ctx.fillRect(midx,tp,rt-midx,midy-tp);      /* TR flow */
+    ctx.fillStyle=mix('#fff',NEG,0.14);ctx.fillRect(x0,tp,midx-x0,midy-tp);        /* TL anxiety */
+    ctx.fillStyle=mix('#fff',AMBER,0.16);ctx.fillRect(midx,midy,rt-midx,baseY-midy);/* BR boredom */
+    ctx.fillStyle='#EEF1F5';ctx.fillRect(x0,midy,midx-x0,baseY-midy);              /* BL apathy */
+    /* diagonal flow channel */
+    ctx.strokeStyle=mix(POS,'#fff',0.2);ctx.lineWidth=16;ctx.globalAlpha=0.25;ctx.beginPath();ctx.moveTo(px(0),py(0));ctx.lineTo(px(10),py(10));ctx.stroke();ctx.globalAlpha=1;
+    /* region labels */
+    ctx.font='800 15px sans-serif';ctx.textAlign='center';
+    ctx.fillStyle='#2b7a52';ctx.fillText('FLOW',(midx+rt)/2,(tp+midy)/2);
+    ctx.fillStyle='#b8442f';ctx.fillText('ANXIETY',(x0+midx)/2,(tp+midy)/2);
+    ctx.fillStyle='#9a6b18';ctx.fillText('BOREDOM',(midx+rt)/2,(midy+baseY)/2);
+    ctx.fillStyle='#7d8b9c';ctx.fillText('APATHY',(x0+midx)/2,(midy+baseY)/2);
+    /* axes */
+    ctx.strokeStyle=NAVY;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,tp);ctx.lineTo(x0,baseY);ctx.lineTo(rt,baseY);ctx.stroke();
+    ctx.fillStyle=NAVY;ctx.font='800 13px sans-serif';ctx.textAlign='center';ctx.fillText('SKILL  \u2192',(x0+rt)/2,baseY+34);
+    ctx.save();ctx.translate(x0-42,(tp+baseY)/2);ctx.rotate(-Math.PI/2);ctx.fillText('CHALLENGE  \u2192',0,0);ctx.restore();
+    ctx.fillStyle=INKF;ctx.font='600 11px sans-serif';ctx.textAlign='center';ctx.fillText('low',x0,baseY+18);ctx.fillText('high',rt,baseY+18);
+    /* point */
+    var Px=px(s),Py=py(c);
+    ctx.strokeStyle='#C4D3E2';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x0,Py);ctx.lineTo(Px,Py);ctx.lineTo(Px,baseY);ctx.stroke();ctx.setLineDash([]);
+    var st=(c>=5&&s>=5)?'FLOW':(c>=5&&s<5)?'ANXIETY':(c<5&&s>=5)?'BOREDOM':'APATHY';
+    var col=st==='FLOW'?POS:st==='ANXIETY'?NEG:st==='BOREDOM'?AMBER:'#8090a0';
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(Px,Py,12,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+    var descs={FLOW:'High challenge matched by high skill \u2014 total immersion, "in the zone."',
+      ANXIETY:'The task outstrips your skill \u2014 the challenge feels threatening, not fun.',
+      BOREDOM:'Your skill outstrips the task \u2014 it\u2019s too easy to hold your attention.',
+      APATHY:'Low challenge and low skill \u2014 nothing pulls you in.'};
+    var se=document.getElementById('fl-state');se.textContent=st;se.style.color=st==='FLOW'?'#7fe3ac':st==='ANXIETY'?'#ff9d8c':st==='BOREDOM'?'#ffd27f':'#b9c9da';
+    document.getElementById('fl-desc').textContent=descs[st];
+  }
+  on('fl-c',draw);on('fl-s',draw);setFill(document.getElementById('fl-c'));setFill(document.getElementById('fl-s'));
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['7']=initFlow;
+</script>
+<script>
+/* =================================================================
+   TOOL 8 — EFFECTS EXPLORER
+   ================================================================= */
+function initEffects(){
+  var C=mkCanvas('cv-eff');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var perf=[{n:'Task performance',r:0.30,inv:false},{n:'Citizenship behavior',r:0.30,inv:false},{n:'Counterproductive beh.',r:-0.30,inv:true}];
+  var comm=[{n:'Affective commitment',r:0.50,inv:false},{n:'Normative commitment',r:0.50,inv:false},{n:'Continuance commitment',r:0.05,inv:false}];
+  var x0=250,barW=470,base50;
+  function colFor(r){var a=Math.abs(r);return a>=0.45?POS:a>=0.2?AMBER:NEG;}
+  function row(y,item,v){
+    var pred=clamp(50+(v-50)*item.r,0,100);
+    ctx.fillStyle=NAVY;ctx.font='700 13.5px sans-serif';ctx.textAlign='right';ctx.fillText(item.n,x0-12,y+16);
+    ctx.fillStyle=SKY1;rr(ctx,x0,y,barW,22,6);ctx.fill();
+    ctx.fillStyle=colFor(item.r);rr(ctx,x0,y,barW*pred/100,22,6);ctx.fill();
+    ctx.fillStyle=NAVY;ctx.font='800 13px sans-serif';ctx.textAlign='left';ctx.fillText(Math.round(pred),x0+barW+10,y+16);
+    ctx.fillStyle=INKF;ctx.font='700 10.5px sans-serif';ctx.fillText((item.r>0?'r=+':'r=')+item.r.toFixed(2)+(item.inv?' · lower=better':''),x0+barW+46,y+16);
+  }
+  function draw(){
+    var v=+document.getElementById('ef-s').value;document.getElementById('ef-s-v').textContent=v;
+    var life=clamp(50+(v-50)*0.60,0,100);
+    var el=document.getElementById('ef-life');el.textContent=Math.round(life);el.style.color=life>=60?'#7fe3ac':life>=45?'#9eccf0':'#ff9d8c';
+    ctx.clearRect(0,0,W,H);
+    base50=x0+barW*0.5;
+    ctx.fillStyle=CAR_DKR;ctx.font='800 13px sans-serif';ctx.textAlign='left';ctx.fillText('JOB PERFORMANCE \u2014 moderate link',x0,32);
+    perf.forEach(function(it,i){row(52+i*40,it,v);});
+    ctx.fillStyle=CAR_DKR;ctx.font='800 13px sans-serif';ctx.fillText('ORGANIZATIONAL COMMITMENT \u2014 strong link',x0,196);
+    comm.forEach(function(it,i){row(216+i*40,it,v);});
+    /* baseline 50 line */
+    ctx.strokeStyle='#B9CADB';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(base50,44);ctx.lineTo(base50,336);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=INKF;ctx.font='700 10px sans-serif';ctx.textAlign='center';ctx.fillText('avg (50)',base50,352);
+    /* note */
+    ctx.fillStyle=INKSOFT;ctx.font='600 13px sans-serif';ctx.textAlign='left';
+    ctx.fillText('Even "strong" links move outcomes only part-way \u2014 satisfaction is one influence among many.',x0-210,392);
+    ctx.fillText('Continuance commitment stays flat: being happy is no cost-based reason to stay.',x0-210,414);
+  }
+  on('ef-s',draw);setFill(document.getElementById('ef-s'));
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['8']=initEffects;
+
+/* =================================================================
+   TOOL 9 — MONEY & HAPPINESS
+   ================================================================= */
+function initMoney(){
+  var C=mkCanvas('cv-money');if(!C)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var x0=70,rt=W-30,baseY=H-56,topY=38,MAX=150000,PLAT=75000;
+  function sat(s){return clamp(30+55*(1-Math.exp(-s/22000)),0,100);}
+  function xF(s){return x0+(s/MAX)*(rt-x0);}
+  function yF(v){return baseY-(v/100)*(baseY-topY);}
+  function draw(){
+    var s=+document.getElementById('mn-s').value;
+    document.getElementById('mn-s-v').textContent='$'+s.toLocaleString('en-US');
+    var v=sat(s);document.getElementById('mn-out').textContent=Math.round(v);
+    var msg=document.getElementById('mn-msg');
+    if(s<60000) msg.textContent='Real gains here \u2014 below the plateau, every raise still lifts happiness.';
+    else if(s<90000) msg.textContent='Approaching the plateau \u2014 gains are shrinking fast.';
+    else msg.textContent='Past ~$75k \u2014 doubling salary barely moves life satisfaction.';
+    ctx.clearRect(0,0,W,H);
+    /* y grid */
+    ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.textAlign='right';ctx.font='700 11px sans-serif';
+    [0,25,50,75,100].forEach(function(g){var yy=yF(g);ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(rt,yy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=INKF;ctx.fillText(g,x0-8,yy+4);});
+    /* x ticks */
+    ctx.textAlign='center';
+    for(var k=0;k<=150000;k+=25000){var xx=xF(k);ctx.fillStyle=INKF;ctx.font='700 10.5px sans-serif';ctx.fillText('$'+(k/1000)+'k',xx,baseY+20);}
+    /* plateau line */
+    var pxx=xF(PLAT);
+    ctx.strokeStyle=NEG;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(pxx,topY);ctx.lineTo(pxx,baseY);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=NEG;ctx.font='800 11.5px sans-serif';ctx.textAlign='center';ctx.fillText('~$75k plateau',pxx,topY-6);
+    /* curve */
+    ctx.strokeStyle=CAR_DK;ctx.lineWidth=3.4;ctx.lineJoin='round';ctx.beginPath();
+    for(var q=0;q<=MAX;q+=1500){var xx=xF(q),yy=yF(sat(q));if(q===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();
+    /* fill under to current */
+    /* current point + guides */
+    var cxp=xF(s),cyp=yF(v);
+    ctx.strokeStyle='#C4D3E2';ctx.setLineDash([4,4]);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x0,cyp);ctx.lineTo(cxp,cyp);ctx.lineTo(cxp,baseY);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=POS;ctx.beginPath();ctx.arc(cxp,cyp,10,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+    /* axis titles */
+    ctx.fillStyle=NAVY;ctx.font='800 12.5px sans-serif';ctx.textAlign='center';ctx.fillText('Yearly salary  \u2192',(x0+rt)/2,baseY+40);
+    ctx.save();ctx.translate(x0-44,(topY+baseY)/2);ctx.rotate(-Math.PI/2);ctx.fillText('Life satisfaction  \u2192',0,0);ctx.restore();
+  }
+  on('mn-s',draw);setFill(document.getElementById('mn-s'));
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['9']=initMoney;
+
+/* =================================================================
+   TOOL 10 — MINI JOB DESCRIPTIVE INDEX
+   ================================================================= */
+function initJDI(){
+  var wrap=document.getElementById('jdi-items');var C=mkCanvas('cv-jdi');if(!C||!wrap)return;var ctx=C.ctx,W=C.w,H=C.h;
+  var data=[
+    {key:'Pay',words:[['Well-paid',1],['Bad',-1],['Barely live on income',-1]]},
+    {key:'Promotion',words:[['Regular promotions',1],['Promotion on ability',1],['Opportunities limited',-1]]},
+    {key:'Supervision',words:[['Knows job well',1],['Around when needed',1],['Doesn\u2019t supervise enough',-1]]},
+    {key:'Coworkers',words:[['Stimulating',1],['Smart',1],['Unpleasant',-1]]},
+    {key:'Work itself',words:[['Fascinating',1],['Pleasant',1],['Can see my results',1]]}
+  ];
+  var state=data.map(function(f){return f.words.map(function(){return null;});});
+  function wordVal(ans,pol){if(ans===null)return 0.5;if(pol>0)return ans==='y'?1:ans==='n'?0:0.33;return ans==='n'?1:ans==='y'?0:0.33;}
+  function facetScore(fi){var f=data[fi],sum=0;for(var i=0;i<f.words.length;i++)sum+=wordVal(state[fi][i],f.words[i][1]);return sum/f.words.length*100;}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=NAVY;ctx.font='800 16px sans-serif';ctx.textAlign='left';ctx.fillText('Your facet satisfaction scores',36,34);
+    var x0=180,bw=430,y=64,rowH=56,overall=0;
+    data.forEach(function(f,i){
+      var sc=facetScore(i);overall+=sc;var yy=y+i*rowH;
+      ctx.fillStyle=NAVY;ctx.font='700 14px sans-serif';ctx.textAlign='right';ctx.fillText(f.key,x0-12,yy+20);
+      ctx.fillStyle=SKY1;rr(ctx,x0,yy,bw,28,7);ctx.fill();
+      ctx.fillStyle=gauge(sc/100);rr(ctx,x0,yy,bw*sc/100,28,7);ctx.fill();
+      ctx.strokeStyle=LINE;ctx.lineWidth=1;rr(ctx,x0,yy,bw,28,7);ctx.stroke();
+      ctx.fillStyle=NAVY;ctx.font='800 14px sans-serif';ctx.textAlign='left';ctx.fillText(Math.round(sc),x0+bw+10,yy+20);
+    });
+    overall=overall/data.length;
+    var gy=y+data.length*rowH+14;
+    ctx.strokeStyle=LINE;ctx.beginPath();ctx.moveTo(36,gy-6);ctx.lineTo(W-30,gy-6);ctx.stroke();
+    ctx.fillStyle=NAVY;ctx.font='800 15px sans-serif';ctx.textAlign='right';ctx.fillText('OVERALL',x0-12,gy+24);
+    ctx.fillStyle=SKY1;rr(ctx,x0,gy+4,bw,30,8);ctx.fill();
+    ctx.fillStyle=gauge(overall/100);rr(ctx,x0,gy+4,bw*overall/100,30,8);ctx.fill();
+    ctx.strokeStyle=CAR_DK;ctx.lineWidth=1.5;rr(ctx,x0,gy+4,bw,30,8);ctx.stroke();
+    ctx.fillStyle=NAVY;ctx.font='800 20px sans-serif';ctx.textAlign='left';ctx.fillText(Math.round(overall),x0+bw+10,gy+26);
+    ctx.fillStyle=INKF;ctx.font='600 12px sans-serif';ctx.textAlign='left';ctx.fillText('Unanswered words count as neutral (50). Green = satisfied, red = dissatisfied.',36,gy+58);
+  }
+  /* build rows */
+  var segCss={pad:'4px 11px',bd:'1.5px solid #cfe0ef',rad:'7px',bg:'#fff'};
+  data.forEach(function(f,fi){
+    var hdr=document.createElement('div');hdr.textContent=f.key;
+    hdr.style.cssText='font:800 11.5px sans-serif;color:'+CAR_DKR+';text-transform:uppercase;letter-spacing:.05em;margin:12px 0 5px';
+    wrap.appendChild(hdr);
+    f.words.forEach(function(w,wi){
+      var row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eef3f8';
+      var lab=document.createElement('span');lab.textContent=w[0]+(w[1]<0?' \u2296':' \u2295');lab.title=w[1]<0?'reverse-scored':'positive';
+      lab.style.cssText='font:600 13px sans-serif;color:'+INK;
+      var seg=document.createElement('div');seg.style.cssText='display:flex;gap:4px;flex:0 0 auto';
+      [['Yes','y',POS],['?','?',AMBER],['No','n',NEG]].forEach(function(opt){
+        var b=document.createElement('button');b.textContent=opt[0];
+        b.style.cssText='padding:'+segCss.pad+';border:'+segCss.bd+';border-radius:'+segCss.rad+';background:'+segCss.bg+';color:'+NAVY+';font:700 12px sans-serif;cursor:pointer;transition:.12s';
+        b.addEventListener('click',function(){
+          state[fi][wi]= state[fi][wi]===opt[1]?null:opt[1];
+          /* restyle siblings */
+          Array.prototype.forEach.call(seg.children,function(sib,si){
+            var oc=[['y',POS],['?',AMBER],['n',NEG]][si];
+            if(state[fi][wi]===oc[0]){sib.style.background=oc[1];sib.style.color='#fff';sib.style.borderColor=oc[1];}
+            else{sib.style.background='#fff';sib.style.color=NAVY;sib.style.borderColor='#cfe0ef';}
+          });
+          draw();
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(lab);row.appendChild(seg);wrap.appendChild(row);
+    });
+  });
+  var tip=document.createElement('div');tip.style.cssText='font:600 11px sans-serif;color:'+INKF+';margin-top:10px;line-height:1.4';
+  tip.innerHTML='\u2295 positive word · \u2296 reverse-scored word. Tap again to clear.';
+  wrap.appendChild(tip);
+  slides[curIdx].__onshow=draw;draw();
+}
+initTool['10']=initJDI;
+
+/* =================================================================
+   BOOT
+   ================================================================= */
+(function boot(){
+  [].slice.call(document.querySelectorAll('input[type=range]')).forEach(setFill);
+  fit();
+  activate(0);
+  window.addEventListener('load',fit);
+  setTimeout(fit,60);
+})();
+</script>
+</body>
+</html>
